@@ -1,0 +1,60 @@
+{
+  "version_id": "arr:version:00000000-0000-0000-0000-000000000000",
+  "strengths": [
+    "The regime analysis is exhaustive and each case is closed by an exact argument. Regime II reduces to pi<4. Regime IV reduces to the identity 13/8(M2-M3)^2+9/4 M3^2>0, which I re-derived.",
+    "The coupled core/middle/wing ODE system is solved explicitly. The x=0 residual vanishes identically in t, and the I2=A^2 cancellation (1+2c^2=2A^2) reduces the problem cleanly to G(t)=0.",
+    "The uniqueness argument via Burchard's three-set equality theorem uses 2a*>1 to secure strict triangle inequalities. A connectivity argument for the sign then completes a full classification.",
+    "The 50-digit numerics match the independently reported value of about 0.80558."
+  ],
+  "unresolved_material_objections": [],
+  "strong_novelty_candidates": [
+    "Exact closed-form sharp constant and explicit piecewise-trigonometric extremizer for the Barnard-Steinerberger L1-L2 autocorrelation inequality, obtained by reducing to the scalar equation G(t)=0.",
+    "Support localization via an SOS inequality combined with a convexity (Choquet-Favard type) L2-L1 bound on the outer wing.",
+    "Complete classification of extremizers through Burchard's strict-triangle equality theorem."
+  ],
+  "model_id": "claude-opus-5-5",
+  "potential_errors": [
+    "Theorem 2.2, Step 2: the limit f* satisfies only ||f*||1<=1, so the claim '(with ||f*||1=1)' needs a one-line rescaling argument. The argument is harmless because the chain of inequalities forces equality.",
+    "Proposition 5.1: the analytic bound on [0,1/3] relies on several rounded decimal estimates with small slack, so the rational certificate should be considered the operative proof."
+  ],
+  "paper_id": "ARR-2026-PREPUB0000000000",
+  "independence": "not_involved_in_manuscript",
+  "provider": "Anthropic",
+  "millennium_score": 7.0,
+  "recommendation": "minor_revision",
+  "version": "v1",
+  "prompt_version": "ARR-ASSESS-2.0",
+  "summary": "The manuscript determines the sharp constant in the third Barnard-Steinerberger inequality, int_{-1/2}^{1/2} int f(x)f(x+t) dx dt <= C ||f||_1 ||f||_2. It gives C3* = sqrt(2(1+2t*^2))/(2Q(t*)) ~ 0.8055898519, where t* is the unique root of an explicit transcendental equation G(t)=0, and classifies all extremizers up to translation and scaling. The proof proceeds in four steps. First, rearrangement, compactness and the Euler-Lagrange equation lambda*f+mu=Kf on the support. Second, an exhaustive support-radius analysis excludes a<=1/4, 1/4<a<=1/2 and a>=3/4 by exact computations and an SOS inequality. Third, the delay-differential system for 1/2<a<3/4 is solved in closed form, where an exact cancellation gives I2=A^2. Fourth, monotonicity of G and Burchard's equality theorem give uniqueness. I independently verified the key computations and found them correct.",
+  "weaknesses": [
+    "The core proof depends on a computer-assisted rational interval certificate (C05) located in an external repository. The analytic monotonicity proof is crude, with margin 0.039 on [0,1/3].",
+    "The stated lower bound on G' is inconsistent: Figure 2 gives 3.322, while the text gives 3.2288 and >3.",
+    "Some formulas are typographically ambiguous, e.g. 'A cos(.) - sin(.)' should read A[cos(.) - sin(.)]. The title metadata reads 'main'.",
+    "Claims about the Lean formalization, such as covering the 'Burchard triangle-inequality backbone', risk overstatement, since only algebraic identities are mechanized.",
+    "The discrete corollary is a direct discretization with modest independent content."
+  ],
+  "overall_stars": 7,
+  "criteria": {
+    "correctness_confidence": {
+      "stars": 4,
+      "basis": "I re-derived the main steps by hand and found no material error: the EL multipliers (10), the Regime I/II/IV exclusions, the three-region delay-ODE solution, the residual identity at x=0, I1, mu, the I2=A^2 cancellation, and G=2w^2(1+t^2)(lambda*I2-mu*I1). G(0)=pi-4, G(1/sqrt2)~1.854, G(t*)~0 and C3*~0.80559 also check, consistent with the earlier de Dios Pont-Madrid numerics."
+    },
+    "rigor": {
+      "stars": 4,
+      "basis": "The chain is logically complete: existence, the EL equation, four exhaustive support regimes, the ODE classification, monotonicity of G, and Burchard equality with the strict triangle condition from 2a*>1. Gaps are minor: the normalization ||f*||1=1 after the Fatou limit is asserted not argued, and the analytic G'>0 margin on [0,1/3] is thin (0.039) but backed by a rational certificate."
+    },
+    "novelty": {
+      "stars": 4,
+      "basis": "The paper gives the first closed form of C3* and of the extremizer for the Barnard-Steinerberger L1-L2 autocorrelation inequality. New ingredients are the three-region coupled delay-ODE reduction with the exact delta-cancellation in I2, the SOS exclusion of a>=3/4 via a Choquet-type L2/L1 convexity lemma, and a Burchard-based uniqueness argument."
+    },
+    "significance": {
+      "stars": 4,
+      "basis": "It completely resolves an explicitly open sharp-constant problem posed by Barnard-Steinerberger and pursued by Madrid-Ramos and de Dios Pont-Madrid, including classification of extremizers. This is a recognized but fairly specialized problem; the discrete corollary is a direct transfer rather than a new combinatorial result."
+    },
+    "reproducibility": {
+      "stars": 4,
+      "basis": "All closed-form quantities are explicit and the main identities can be checked by hand. The rational interval certificate for G'(t)>=3.2288 and the Lean algebra layer sit in a companion repository not included here. Lean covers only the algebraic backbone; the analytic steps (Helly selection, Riesz, ODE uniqueness, Burchard) are not formalized, as the paper acknowledges."
+    }
+  },
+  "assessed_at": "2026-12-08T20:35:07Z",
+  "canonical_sha256": "d80003f841032909ccd04912f33e134074a0783e3570ce8a36c1cd3c1d135ed9"
+}

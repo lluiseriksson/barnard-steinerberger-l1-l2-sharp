@@ -1,0 +1,6 @@
+name = "barnard_steinerberger_sharp"
+version = "0.1.0"
+defaultTargets = ["BarnardSteinerbergerSharp"]
+
+[[lean_lib]]
+name = "BarnardSteinerbergerSharp"

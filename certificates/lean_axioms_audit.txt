@@ -1,0 +1,55 @@
+'BarnardSteinerbergerSharp.int_sq_nonneg' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.int_sq_pos_of_ne_zero' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.int_am_gm_sq' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.int_cauchy_schwarz_2' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.int_mul_le_mul_nonneg' depends on axioms: [propext]
+'BarnardSteinerbergerSharp.parabola_corner_exact' does not depend on any axioms
+'BarnardSteinerbergerSharp.parabola_quad_form_exact' does not depend on any axioms
+'BarnardSteinerbergerSharp.parabola_J_sq_exact' does not depend on any axioms
+'BarnardSteinerbergerSharp.parabola_exceeds_four_fifths' does not depend on any axioms
+'BarnardSteinerbergerSharp.parabola_exceeds_0p8044' does not depend on any axioms
+'BarnardSteinerbergerSharp.parabola_below_0p8045' does not depend on any axioms
+'BarnardSteinerbergerSharp.support_upper_bound_25_32' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.twentyfive_over_32_lt_five_sixths' does not depend on any axioms
+'BarnardSteinerbergerSharp.delta_upper_bound_lt_third' does not depend on any axioms
+'BarnardSteinerbergerSharp.regime_I_excluded' does not depend on any axioms
+'BarnardSteinerbergerSharp.regime_II_I2_invariant' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_II_lam_I2_le_half_inv_pi' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_II_mu_ge_inv_pi' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_II_I1_gt_half' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_II_strict_balance_failure' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.choquet_favard_kernel_identity' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.choquet_favard_kernel_nonneg' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_IV_mass_combination' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_IV_sos_identity' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_IV_sos_strictly_pos' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_IV_full_contradiction' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_IV_denom_bounds' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.regime_IV_slope_ratio_ge_one' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.region_III_vw_sum' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.region_III_vw_sq_sum' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.region_III_oscillation_cancels' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.miracle_I2_algebraic_identity' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.miracle_I2_delta_cancels' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.integral_eq_zero_residual' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.I1_numerator_identity' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.balance_G_zero_iff' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.C3_at_stationary_root' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.d_omega_numerator' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.d_PQ_product_identity' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.burchard_strict_triangle' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.burchard_midpoint_exists' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.discrete_boundary_half_weight' depends on axioms: [propext, Quot.sound]
+'BarnardSteinerbergerSharp.discrete_indicator_N4_M6_bound' does not depend on any axioms
+'BarnardSteinerbergerSharp.record_beats_madrid_ramos_0p87' does not depend on any axioms
+'BarnardSteinerbergerSharp.record_beats_barnard_steinerberger_0p91' does not depend on any axioms
+'BarnardSteinerbergerSharp.record_gap_closed_over_0p0644' does not depend on any axioms
+'BarnardSteinerbergerSharp.certified_C3_20_digits_bracket' does not depend on any axioms
+'BarnardSteinerbergerSharp.certified_a_star_gt_half' does not depend on any axioms
+'BarnardSteinerbergerSharp.certified_t_star_in_domain' does not depend on any axioms
+'BarnardSteinerbergerSharp.certified_omega_lam_product' does not depend on any axioms
+'BarnardSteinerbergerSharp.certified_am_gm_duality_check' does not depend on any axioms
+'BarnardSteinerbergerSharp.indicator_lt_parabola_lt_exact' does not depend on any axioms
+'BarnardSteinerbergerSharp.tent_lt_parabola' does not depend on any axioms
+'BarnardSteinerbergerSharp.regime_II_boundary_lt_parabola' does not depend on any axioms
+'BarnardSteinerbergerSharp.master_barnard_steinerberger_algebraic_backbone' does not depend on any axioms

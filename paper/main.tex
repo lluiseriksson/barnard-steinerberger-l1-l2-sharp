@@ -1,0 +1,745 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!70!black,pdftitle={Exact Resolution of Barnard-Steinerberger's L1-L2 Autocorrelation Inequality},pdfauthor={Lluis Eriksson}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\K}{K}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{\textbf{Exact Resolution of Barnard--Steinerberger's \texorpdfstring{$L^1$--$L^2$}{L1-L2} Autocorrelation Inequality: Coupled Delay-Differential Extremizer, Global Optimality, and Uniqueness}}
+\author{Lluis Eriksson}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact sharp constant $C_3^*$ and classify all extremizers of the third autocorrelation inequality on the real line introduced by Barnard and Steinerberger (\textit{J.\ Number Theory} \textbf{210}, 2020):
+\[
+  \int_{-1/2}^{1/2} \int_{\R} f(x)\,f(x+t)\dd x\dd t \;\le\; C_3^* \,\|f\|_{L^1(\R)}\,\|f\|_{L^2(\R)}
+  \qquad \forall\, f \in L^1(\R)\cap L^2(\R).
+\]
+Barnard and Steinerberger established $C_3^* \le 0.91$, Madrid and Ramos (\textit{Comm.\ Pure Appl.\ Anal.}\ \textbf{20}, 2021) improved the upper bound to $C_3^* \le 0.87$, and de Dios Pont and Madrid (2021) proved the existence of extremizers with numerical lower estimate $\approx 0.80558$. We resolve the problem completely by proving that
+\begin{align*}
+  C_3^* &\;=\; \frac{\sqrt{2\bigl(1 + 2(t^*)^2\bigr)}}{2\bigl(1 - \frac{t^*}{\sqrt{2}} + t^*\arctan t^*\bigr)} \\
+        &\;=\; 0.80558985192073900288930943332093377788851821226839\ldots,
+\end{align*}
+where $t^* = 0.17853938778467627772\ldots$ is the unique root in $(0, 1/\sqrt{2})$ of the strictly increasing transcendental equation
+\begin{align*}
+  G(t) &\;:=\; \bigl(\pi - 4\arctan(\sqrt{2}\,t) + 2\sqrt{2}\arctan t\bigr)(1 + 2t^2) \\
+       &\qquad -\; 4\bigl(1 - \sqrt{2}\,t + t\arctan t\bigr)\!\left(1 - \frac{t}{\sqrt{2}} + t\arctan t\right) \;=\; 0.
+\end{align*}
+The unique extremizer (up to translation and nonzero scaling) is an explicit continuous, even, compactly supported piecewise-trigonometric function $f^*$ on $[-a^*, a^*]$ ($a^* \approx 0.54710753$) oscillating at frequency $\sqrt{2}\,\omega^*$ on the core $[0, \delta^*]$ and coupled wings $[\frac{1}{2}-\delta^*, a^*]$, and at frequency $\omega^*$ on the middle plateau $[\delta^*, \frac{1}{2}-\delta^*]$, where $\delta^* = a^* - \frac{1}{2}$ and $\omega^* \approx 2.65201907$.
+
+Our proof is completely self-contained and proceeds in four steps: (i) a direct Helly--Fatou--Riesz existence and unconstrained Euler--Lagrange regularity theorem; (ii) exact support localization $\frac{1}{2} < a < \frac{3}{4}$, combining a non-circular quadratic polynomial bootstrap $g_\cap(x)=(1-4x^2)_+$ ($\J(g_\cap)=\sqrt{6627/10240} > \frac{4}{5}$), an exact two-line Regime~II exclusion reducing to $\pi < 4$, a Stieltjes/Choquet--Favard convexity inequality on $[\frac{1}{2}, a]$, and an explicit sum-of-squares exclusion $\frac{13}{8}(M_2-M_3)^2 + \frac{9}{4}M_3^2 > 0$ for $a \ge \frac{3}{4}$; (iii) exact integration of the coupled three-region delay-differential system, revealing an exact cancellation $I_2 = A^2 = \frac{1+2t^2}{2(1+t^2)}$ that collapses the infinite-dimensional variational problem to $G(t)=0$; and (iv) a fully analytic proof of global strict monotonicity $G'(t) > \frac{2}{5} > 0$ on $[0, 1/\sqrt{2}]$ plus uniqueness via sign constancy and Burchard's strict-triangle Riesz equality theorem enabled by $2a^* > 1$. We also deduce the sharp $[-L, L]$ scaling law $\sqrt{2L}\,C_3^*$ and an asymptotically sharp discrete additive-combinatorial inequality for sequences and finite integer sets. Independently of the analytic proof, all algebraic, convexity-kernel, SOS, delay-ODE cancellation, elementary triangle-inequality arithmetic, and certificate-comparison steps are mechanically verified by 55 constructive \texttt{Init}-only Lean~4.36.0 theorems (zero \texttt{sorry}, zero \texttt{Classical.choice}), complemented by an AST-pure zero-float exact-$\Q$ verifier certifying 50-digit rational enclosures and the sharper bound $G'(t) \ge 3.2288 > 3$ across 128 rational slices.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Autocorrelation and autoconvolution inequalities on the real line capture the continuous extremal structure of classical additive-combinatorial objects, including Sidon sets, $B_2[g]$ sets, and difference bases~\cite{Green2001,MartinOBryant2007,CloningerSteinerberger2017}. In their influential paper~\cite{BarnardSteinerberger2020}, Barnard and Steinerberger isolated three fundamental convolution inequalities on $\R$ whose optimal constants remain challenging despite elementary trivial bounds. The third inequality bounds the windowed mean autocorrelation of $f \in L^1(\R) \cap L^2(\R)$ against the mixed norm $\|f\|_{L^1(\R)}\|f\|_{L^2(\R)}$:
+\begin{equation}
+  \label{eq:bs3}
+  \int_{-1/2}^{1/2} \int_{\R} f(x)\,f(x+t)\dd x\dd t \;\le\; C_3^* \,\|f\|_{L^1(\R)}\,\|f\|_{L^2(\R)}.
+\end{equation}
+Define the symmetric integral operator $(\K f)(x) := \int_{x-1/2}^{x+1/2} f(y)\dd y = (f * \mathbf{1}_{[-1/2,1/2]})(x)$ and the scale- and translation-invariant Rayleigh quotient
+\begin{equation}
+  \label{eq:functional}
+  \J(f) \;:=\; \frac{\langle f, \K f \rangle}{\|f\|_1\,\|f\|_2}
+  \;=\; \frac{\int_{-1/2}^{1/2}\int_{\R} f(x)\,f(x+t)\dd x\dd t}{\|f\|_{L^1(\R)}\,\|f\|_{L^2(\R)}},
+  \qquad f \in L^1(\R)\cap L^2(\R)\setminus\{0\},
+\end{equation}
+so that $C_3^* := \sup_{f \neq 0} \J(f)$. Young's convolution inequality yields the trivial bound $C_3^* \le 1$, since $\langle f, \K f \rangle \le \|f\|_1^2$ and $\langle f, \K f \rangle \le \|f\|_2^2$ imply $\langle f, \K f \rangle \le \|f\|_1\|f\|_2$. Barnard and Steinerberger~\cite{BarnardSteinerberger2020} proved the first nontrivial improvement $C_3^* \le 0.91$ and noted via test functions that $C_3^* > 0.80$. Madrid and Ramos~\cite{MadridRamos2021} linked~\eqref{eq:bs3} to the sharp Hausdorff--Young inequality and a dual Fourier formulation, lowering the standing upper bound to $C_3^* \le 0.87$. Shortly thereafter, de Dios Pont and Madrid~\cite{deDiosPontMadrid2021} established the existence of extremizers for a broad class of autocorrelation weights (including $\mathbf{1}_{[-1/2,1/2]}$) and reported a numerical approximation $\approx 0.80558$, leaving the exact value of $C_3^*$, the analytic form of the extremizer, and uniqueness open.
+
+In this paper we close the entire gap $[0.80558, 0.87]$ and solve~\eqref{eq:bs3} completely.
+
+\begin{table}[t]
+\centering
+\caption{Historical evolution of upper and lower bounds for the optimal constant $C_3^*$ in~\eqref{eq:bs3}.}
+\label{tab:history}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Source & Method & Lower & Upper \\
+\midrule
+Young's inequality (trivial) & $\langle f,\K f\rangle \le \min(\|f\|_1^2,\|f\|_2^2)$ & --- & $1.0000$ \\
+Optimal interval $\mathbf{1}_{[-3/8,3/8]}$ & Exact evaluation $\frac{4}{3\sqrt{3}}$ & $0.7698$ & --- \\
+Barnard \& Steinerberger (2020)~\cite{BarnardSteinerberger2020} & Fourier / $L^1$--$L^2$ localization & $0.80$ & $0.91$ \\
+Madrid \& Ramos (2021)~\cite{MadridRamos2021} & Sharp Hausdorff--Young duality & --- & $0.87$ \\
+de Dios Pont \& Madrid (2021)~\cite{deDiosPontMadrid2021} & Existence + numerical grid & $\approx 0.8056$ & --- \\
+Bootstrap parabola $(1-4x^2)_+$ (Lem.~\ref{lem:parabola}) & Polynomial integral $\sqrt{6627/10240}$ & $0.8045$ & --- \\
+\textbf{This work (Theorem~\ref{thm:main})} & \textbf{Coupled delay-ODE + SOS} & \multicolumn{2}{c}{\textbf{Exact $0.80558985\ldots$}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exact Sharp Constant and Explicit Extremizer]
+\label{thm:main}
+For every $f \in L^1(\R) \cap L^2(\R)$,
+\[
+  \int_{-1/2}^{1/2} \int_{\R} f(x)\,f(x+t)\dd x\dd t \;\le\; C_3^* \,\|f\|_{L^1(\R)}\,\|f\|_{L^2(\R)},
+\]
+where the sharp constant $C_3^*$ is given explicitly by
+\begin{equation}
+  \label{eq:C3_formula}
+  \begin{aligned}
+    C_3^* &\;=\; \frac{\sqrt{2\bigl(1 + 2(t^*)^2\bigr)}}{2\bigl(1 - \frac{t^*}{\sqrt{2}} + t^*\arctan t^*\bigr)} \\
+          &\;=\; 0.80558985192073900288930943332093377788851821226839\ldots,
+  \end{aligned}
+\end{equation}
+and $t^* \in (0, 1/\sqrt{2})$ is the unique root of the strictly increasing function
+\begin{equation}
+  \label{eq:G_def}
+  G(t) \;:=\; \omega(t)(1 + 2t^2) - 4\,P(t)\,Q(t),
+\end{equation}
+with
+\begin{align}
+  \omega(t) &:= \pi - 4\arctan(\sqrt{2}\,t) + 2\sqrt{2}\arctan t, \label{eq:omega_def}\\
+  P(t) &:= 1 - \sqrt{2}\,t + t\arctan t, \qquad
+  Q(t) := 1 - \frac{t}{\sqrt{2}} + t\arctan t. \label{eq:PQ_def}
+\end{align}
+Setting $\phi^* := \arctan t^*$, $\omega^* := \omega(t^*)$, $\delta^* := \frac{\phi^*}{\sqrt{2}\,\omega^*}$, $a^* := \frac{1}{2} + \delta^*$, $A^* := \sqrt{\frac{1+2(t^*)^2}{2(1+(t^*)^2)}}$, and $c^* := \frac{t^*}{\sqrt{2(1+(t^*)^2)}}$, define the even continuous function $f^* : \R \to [0, 1]$ supported on $[-a^*, a^*]$ by
+\begin{equation}
+  \label{eq:fstar_def}
+  f^*(x) \;:=\; \begin{cases}
+    \cos(\sqrt{2}\,\omega^* |x|), & 0 \le |x| \le \delta^*,\\[4pt]
+    A^*\Bigl[\cos\!\bigl(\omega^*(|x| - \tfrac{1}{4})\bigr) - \sin\!\bigl(\omega^*(|x| - \tfrac{1}{4})\bigr)\Bigr], & \delta^* \le |x| \le \tfrac{1}{2} - \delta^*,\\[4pt]
+    c^* + \tfrac{1}{\sqrt{2}}\sin\bigl(\sqrt{2}\,\omega^*(\tfrac{1}{2} - |x|)\bigr), & \tfrac{1}{2} - \delta^* \le |x| \le \tfrac{1}{2},\\[4pt]
+    c^* - \tfrac{1}{\sqrt{2}}\sin\bigl(\sqrt{2}\,\omega^*(|x| - \tfrac{1}{2})\bigr), & \tfrac{1}{2} \le |x| \le a^*,\\[4pt]
+    0, & |x| \ge a^*.
+  \end{cases}
+\end{equation}
+Then $f^*$ attains equality in~\eqref{eq:bs3}, i.e., $\J(f^*) = C_3^*$.
+\end{theorem}
+
+\begin{theorem}[Complete Classification of Extremizers]
+\label{thm:uniqueness}
+A nonzero function $f \in L^1(\R) \cap L^2(\R)$ attains equality in~\eqref{eq:bs3} if and only if there exist $\alpha \in \R\setminus\{0\}$ and $x_0 \in \R$ such that $f(x) = \alpha\, f^*(x - x_0)$ for almost every $x \in \R$.
+\end{theorem}
+
+\begin{theorem}[General Window Scaling and Sharp Discrete Additive-Combinatorial Corollary]
+\label{thm:discrete}
+\leavevmode
+\begin{enumerate}
+  \item[\textnormal{(a)}] For every $L > 0$ and every $f \in L^1(\R)\cap L^2(\R)$,
+  \[
+    \int_{-L}^{L} \int_{\R} f(x)\,f(x+t)\dd x\dd t \;\le\; \sqrt{2L}\,C_3^*\,\|f\|_{L^1(\R)}\,\|f\|_{L^2(\R)},
+  \]
+  with equality (for nonzero $f$) if and only if $f(x) = \alpha f^*((x - x_0)/(2L))$ a.e.\ for some $\alpha \neq 0$, $x_0 \in \R$.
+  \item[\textnormal{(b)}] For every integer $N \ge 1$ and every real sequence $w \in \ell^1(\Z) \cap \ell^2(\Z)$,
+  \begin{equation}
+    \label{eq:discrete_ineq}
+    S_N(w) \;:=\; \sum_{|j| < N} \sum_{k \in \Z} w_k w_{k+j}
+    \;+\; \frac{1}{2}\sum_{k \in \Z} w_k(w_{k+N} + w_{k-N})
+    \;\le\; C_3^* \sqrt{2N}\,\|w\|_{\ell^1(\Z)}\,\|w\|_{\ell^2(\Z)}.
+  \end{equation}
+  In particular, for every finite subset $A \subset \Z$ and every integer $N \ge 1$,
+  \[
+    \#\{(a,b)\in A^2 : |a-b| < N\} + \tfrac{1}{2}\#\{(a,b)\in A^2 : |a-b| = N\}
+    \;\le\; C_3^* \sqrt{2N}\,|A|^{3/2}.
+  \]
+  Moreover, the constant $C_3^*\sqrt{2}$ in~\eqref{eq:discrete_ineq} is asymptotically sharp as $N \to \infty$:
+  \[
+    \lim_{N \to \infty} \sup_{w \in \ell^1(\Z)\setminus\{0\}} \frac{S_N(w)}{\sqrt{2N}\,\|w\|_{\ell^1(\Z)}\,\|w\|_{\ell^2(\Z)}} \;=\; C_3^*.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Overview of the Proof Architecture.}
+Rather than attacking~\eqref{eq:bs3} via Fourier-analytic duals such as Hausdorff--Young (which lose sharpness because the kernel $\mathbf{1}_{[-1/2,1/2]}$ has sign-changing Fourier transform $\operatorname{sinc}(\xi/2)$ and the extremizer has a sharp compactly supported free boundary), we work directly in physical space on the symmetric decreasing rearrangement. In Section~\ref{sec:existence}, we give a short, self-contained existence and unconstrained Euler--Lagrange regularity proof showing that any symmetric decreasing global maximizer $f^*$ satisfies $\lambda f^*(x) + \mu = (\K f^*)(x)$ on its support $[-a, a]$ and vanishes outside. Section~\ref{sec:localization} rigorously traps the support radius inside $\frac{1}{2} < a < \frac{3}{4}$ using a non-circular polynomial bootstrap ($\J((1-4x^2)_+) = \sqrt{6627/10240} > \frac{4}{5}$), a two-line exact Regime~II exclusion ($\pi < 4$), a Choquet--Favard convexity inequality on $[\frac{1}{2}, a]$, and an explicit sum-of-squares contradiction for $a \ge \frac{3}{4}$. Section~\ref{sec:ode} solves the resulting coupled delay-differential system in closed form on $\frac{1}{2} < a < \frac{3}{4}$ and uncovers the exact cancellation $I_2 = A^2 = \frac{1+2t^2}{2(1+t^2)}$. Section~\ref{sec:uniqueness} establishes global strict monotonicity $G'(t) > 3$, complete uniqueness via Burchard's theorem, and Theorem~\ref{thm:discrete}. Section~\ref{sec:verification} documents our three-layer formal and exact-rational verification stack.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_extremizer_euler_lagrange.png}
+\caption{\textbf{(a)} The exact piecewise-trigonometric extremizer $f^*(x)$ normalized to $f^*(0)=1$ on $[-a^*, a^*]$ ($a^* \approx 0.54711$), displaying the three coupled analytic regions on $[0, a^*]$ alongside the bootstrap parabola $(1-4x^2)_+$ ($\J \approx 0.80447$). \textbf{(b)} Exact verification of the unconstrained Euler--Lagrange identity $(\K f^*)(x) = \lambda^* f^*(x) + \mu^*$ on $[-a^*, a^*]$ and strict exterior dominance $(\K f^*)(x) < \mu^*$ for $|x| > a^*$.}
+\label{fig:extremizer}
+\end{figure}
+
+% ====================================================================
+\section{Existence, Compactness, and Unconstrained Euler--Lagrange Regularity}
+\label{sec:existence}
+
+Although existence of extremizers was established in greater generality in~\cite{deDiosPontMadrid2021}, we include a brief, completely self-contained proof tailored to $\K f = f * \mathbf{1}_{[-1/2,1/2]}$ so that every step leading to Theorem~\ref{thm:main} is verified from first principles.
+
+\begin{lemma}[Non-Circular Parabola Bootstrap]
+\label{lem:parabola}
+Let $g_\cap(x) := (1 - 4x^2)_+$ on $\R$ (supported on $[-\frac{1}{2}, \frac{1}{2}]$). Then
+\[
+  \|g_\cap\|_1 = \frac{2}{3}, \qquad \|g_\cap\|_2^2 = \frac{8}{15}, \qquad
+  \langle g_\cap, \K g_\cap \rangle = \frac{47}{120},
+\]
+and therefore
+\[
+  C_3^* \;\ge\; \J(g_\cap) \;=\; \sqrt{\frac{6627}{10240}} \;=\; 0.8044675063\ldots \;>\; \frac{4}{5}.
+\]
+\end{lemma}
+\begin{proof}
+Direct polynomial integration gives $\|g_\cap\|_1 = 2\int_0^{1/2}(1-4x^2)\dd x = \frac{2}{3}$ and $\|g_\cap\|_2^2 = 2\int_0^{1/2}(1-8x^2+16x^4)\dd x = \frac{8}{15}$. On $[-\frac{1}{2},\frac{1}{2}]^2$, the condition $|x - y| \le \frac{1}{2}$ fails precisely on the two congruent triangles $T_+ = \{0 < x < \frac{1}{2},\; -\frac{1}{2} < y < x - \frac{1}{2}\}$ and $T_- = -T_+$. Substituting $y = u - \frac{1}{2}$ gives $1 - 4y^2 = 4u - 4u^2$, so $\int_{-1/2}^{x-1/2}(1-4y^2)\dd y = 2x^2 - \frac{4}{3}x^3$, and
+\[
+  \iint_{T_+} g_\cap(x)g_\cap(y)\dd y\dd x
+  = \int_0^{1/2}(1 - 4x^2)\!\left(2x^2 - \frac{4}{3}x^3\right)\!\dd x
+  = \frac{1}{12} - \frac{1}{48} - \frac{1}{20} + \frac{1}{72}
+  = \frac{19}{720}.
+\]
+Hence $\langle g_\cap, \K g_\cap \rangle = \|g_\cap\|_1^2 - 2\cdot\frac{19}{720} = \frac{4}{9} - \frac{19}{360} = \frac{47}{120}$, and
+\[
+  \J(g_\cap)^2 = \frac{(47/120)^2}{(4/9)(8/15)} = \frac{6627}{10240} > \frac{16}{25}
+\]
+since $6627 \times 25 = 165675 > 163840 = 16 \times 10240$.
+\end{proof}
+
+\begin{theorem}[Existence, Compact Support, and Euler--Lagrange Equation]
+\label{thm:existence}
+There exists an even, continuous, nonincreasing function $f^* : \R \to [0, \infty)$ supported on a compact symmetric interval $[-a, a]$ ($a > 0$) with $f^*(x) > 0$ for $|x| < a$ and $f^*(\pm a) = 0$ that maximizes $\J$ globally over $L^1(\R) \cap L^2(\R) \setminus \{0\}$. Moreover, every symmetric decreasing global maximizer $f^*$ normalized to $\|f^*\|_1 = 1$, with $R := \|f^*\|_2$ and $C := \J(f^*) = C_3^*$, agrees a.e.\ with a continuous compactly supported representative satisfying
+\begin{equation}
+  \label{eq:EL_global}
+  f^*(x) \;=\; \frac{1}{\lambda}\bigl((\K f^*)(x) - \mu\bigr)_+ \qquad \forall\, x \in \R,
+\end{equation}
+where
+\begin{equation}
+  \label{eq:lam_mu}
+  \lambda \;:=\; \frac{C}{2R} > 0, \qquad \mu \;:=\; \frac{C R}{2} > 0, \qquad
+  2\sqrt{\lambda\mu} = C, \qquad \lambda \|f^*\|_2^2 = \mu \|f^*\|_1.
+\end{equation}
+In particular, $f^* \in C^1(-a, a)$ with $\lambda (f^*)'(x) = f^*(x + \frac{1}{2}) - f^*(x - \frac{1}{2})$ on $(-a, a)$, and $f^*$ is $C^2$ on every open subinterval of $(-a, a)$ disjoint from $\{\pm \frac{1}{2}, \pm(a - \frac{1}{2})\}$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: Symmetrization and uniform bounds.} For any nonzero $f \in L^1(\R)\cap L^2(\R)$, replacing $f$ by $|f|$ leaves $\|f\|_1\|f\|_2$ unchanged and cannot decrease $\langle f, \K f \rangle$. Letting $|f|^\#$ denote the symmetric decreasing rearrangement of $|f|$, equimeasurability preserves $\|f\|_1$ and $\|f\|_2$, while Riesz's rearrangement inequality~\cite[Theorem~3.7]{LiebLoss2001} yields $\langle |f|, \K |f| \rangle \le \langle |f|^\#, \K |f|^\# \rangle$ because $\mathbf{1}_{[-1/2,1/2]}$ is symmetric decreasing. Thus $C_3^* = \sup\{\J(f) : f \ge 0\text{ symmetric decreasing},\; \|f\|_1 = 1\}$.
+
+Take a maximizing sequence $(f_n)$ of symmetric decreasing functions with $\|f_n\|_1 = 1$ and $R_n := \|f_n\|_2$. By Lemma~\ref{lem:parabola}, $\J(f_n) \ge \frac{4}{5}$ for all sufficiently large $n$. On the other hand, $\|\K f_n\|_2 \le \|\mathbf{1}_{[-1/2,1/2]}\|_1 \|f_n\|_2 = R_n$ gives $\langle f_n, \K f_n \rangle \le R_n^2$, so $\J(f_n) \le R_n$; and $\|\K f_n\|_\infty \le \|f_n\|_1 = 1$ gives $\langle f_n, \K f_n \rangle \le 1$, so $\J(f_n) \le 1/R_n$. Hence
+\begin{equation}
+  \label{eq:R_bounds}
+  \frac{4}{5} \;\le\; R_n \;\le\; \frac{5}{4} \qquad \text{for all large } n.
+\end{equation}
+Because $f_n$ is nonnegative, even, and nonincreasing with $\|f_n\|_1 = 1$, for every $x \neq 0$ we have $2|x| f_n(x) \le \int_{-|x|}^{|x|} f_n(y)\dd y \le 1$, i.e., $0 \le f_n(x) \le \frac{1}{2|x|}$.
+
+\emph{Step 2: Compactness via Helly's theorem.} On each interval $[1/m, m]$, the monotone functions $(f_n)$ are uniformly bounded by $m/2$. By Helly's selection theorem and a diagonal extraction, a subsequence (still denoted $f_n$) converges pointwise on $\R\setminus\{0\}$ to an even nonincreasing function $f^* : \R\setminus\{0\} \to [0,\infty)$ (setting $f^*(0) := \lim_{x\to 0^+} f^*(x) \in [0,\infty]$ until Step~3 shows $f^* \in L^\infty$). By Fatou's lemma, $\|f^*\|_1 \le 1$ and $\|f^*\|_2 \le \liminf_{n\to\infty} R_n$. To show $\langle f_n, \K f_n \rangle \to \langle f^*, \K f^* \rangle$, fix $\varepsilon > 0$. By Cauchy--Schwarz and~\eqref{eq:R_bounds}, for every $\eta > 0$,
+\[
+  \int_{|x| < \eta} f_n(x)\,(\K f_n)(x)\dd x \;\le\; \int_{|x| < \eta} f_n(x)\dd x
+  \;\le\; \sqrt{2\eta}\,R_n \;\le\; \frac{5}{4}\sqrt{2\eta},
+\]
+uniformly in $n$. Likewise, for every $M > 0$, using $f_n(x) \le \frac{1}{2M}$ for $|x| > M$ and $\int_{\R} (\K f_n)(x)\dd x = \|f_n\|_1 = 1$,
+\[
+  \int_{|x| > M} f_n(x)\,(\K f_n)(x)\dd x \;\le\; \frac{1}{2M},
+\]
+uniformly in $n$. Choosing $\eta$ small and $M$ large makes both tails (for $f_n$ and $f^*$) less than $\varepsilon/3$. On the compact annulus $\eta \le |x| \le M$, we have $0 \le f_n(x) \le \frac{1}{2\eta}$ uniformly and $(\K f_n)(x) \to (\K f^*)(x)$ pointwise by Vitali convergence on $[x-\frac{1}{2}, x+\frac{1}{2}]$ (splitting into $|y| < \delta$, where $\int_{|y|<\delta} f_n \le \frac{5}{4}\sqrt{2\delta}$ uniformly, and $|y| \ge \delta$, where $0 \le f_n \le \frac{1}{2\delta}$ uniformly and bounded convergence applies). Bounded convergence on $\eta \le |x| \le M$ then yields $\lim_{n\to\infty} \langle f_n, \K f_n \rangle = \langle f^*, \K f^* \rangle$. Since $\langle f^*, \K f^* \rangle = \lim \J(f_n) R_n \ge (\frac{4}{5})^2 > 0$, we have $f^* \not\equiv 0$, and Fatou's lemma gives
+\[
+  C_3^* = \lim_{n\to\infty} \frac{\langle f_n, \K f_n \rangle}{\|f_n\|_1 \|f_n\|_2}
+  \;\le\; \frac{\langle f^*, \K f^* \rangle}{\|f^*\|_1 \|f^*\|_2} = \J(f^*) \;\le\; C_3^*.
+\]
+Equality holds throughout this chain; because $\langle f_n, \K f_n \rangle \to \langle f^*, \K f^* \rangle > 0$, $\|f^*\|_1 \le 1 = \|f_n\|_1$, and $\|f^*\|_2 \le \liminf_{n\to\infty} R_n$, strict inequality in either Fatou bound would contradict $\J(f^*) \le C_3^*$. Thus $\|f^*\|_1 = 1$, $\|f^*\|_2 = \lim_{n\to\infty} R_n$, and $f^*$ is a global maximizer over $L^1(\R)\cap L^2(\R)\setminus\{0\}$.
+
+\emph{Step 3: Unconstrained Euler--Lagrange equation and regularity.} Because a symmetric decreasing global maximizer $f^*$ maximizes $\J$ over \emph{all} nonnegative $f \in L^1(\R)\cap L^2(\R)$ (not merely symmetric decreasing ones), for any bounded compactly supported $\eta \in L^1\cap L^2$ such that $f^* + \varepsilon \eta \ge 0$ for small $\varepsilon > 0$, differentiating $\J(f^* + \varepsilon \eta)$ at $\varepsilon = 0$ gives
+\[
+  0 \;\ge\; \left.\frac{\mathrm{d}}{\mathrm{d}\varepsilon}\right|_{\varepsilon=0} \frac{\langle f^* + \varepsilon\eta, \K(f^*+\varepsilon\eta)\rangle}{\|f^*+\varepsilon\eta\|_1 \|f^*+\varepsilon\eta\|_2}
+  \;=\; \frac{2}{R}\left\langle \K f^* - \frac{C}{2R} f^* - \frac{CR}{2},\; \eta \right\rangle.
+\]
+Here we used $\|f^*\|_1 = 1$, $\langle f^*, \K f^* \rangle = CR$, and the identity $\frac{\mathrm{d}}{\mathrm{d}\varepsilon}\|f^*+\varepsilon\eta\|_1|_{\varepsilon=0} = \int \eta$ (valid since $f^*+\varepsilon\eta \ge 0$). Taking $\pm\eta$ supported on $\{f^* > \tau\}$ for every $\tau > 0$ yields $\K f^* = \lambda f^* + \mu$ a.e.\ on $\{f^* > 0\}$, while taking arbitrary $\eta \ge 0$ on $\{f^* = 0\}$ yields $\K f^* \le \mu$ a.e.\ on $\{f^* = 0\}$.
+
+Since $f^* \in L^1(\R)$, the convolution $\K f^* = f^* * \mathbf{1}_{[-1/2,1/2]}$ is continuous, even, nonincreasing on $[0,\infty)$, and satisfies $\lim_{|x|\to\infty} (\K f^*)(x) = 0$. Redefining $f^*$ on a null set by~\eqref{eq:EL_global} preserves symmetry, monotonicity, and $\J(f^*)$, and makes $f^*$ continuous everywhere. Because $\mu = CR/2 > 0$ and $(\K f^*)(x) \to 0$ as $|x|\to\infty$, the open set $\{x : f^*(x) > 0\} = \{x : (\K f^*)(x) > \mu\}$ is a bounded symmetric open interval $(-a, a)$ with $f^*(\pm a) = 0$ and $(\K f^*)(\pm a) = \mu$. Finally, continuity of $f^*$ implies $\K f^* \in C^1(\R)$ with $(\K f^*)'(x) = f^*(x+\frac{1}{2}) - f^*(x-\frac{1}{2})$, so $f^* \in C^1(-a, a)$ satisfies $\lambda (f^*)'(x) = f^*(x+\frac{1}{2}) - f^*(x-\frac{1}{2})$. Differentiating once more gives $C^2$ regularity away from the boundary jumps of $(f^*)'$ at $\pm a$ shifted by $\pm\frac{1}{2}$.
+\end{proof}
+
+% ====================================================================
+\section{Exact Support Localization: \texorpdfstring{$\frac{1}{2} < a < \frac{3}{4}$}{1/2 < a < 3/4}}
+\label{sec:localization}
+
+Throughout Sections~\ref{sec:localization} and~\ref{sec:ode}, let $f^*$ be any continuous symmetric decreasing global maximizer of $\J$ normalized to $I_1 := \|f^*\|_1 = 1$ (or equivalently, rescaled by $f^*(0)=1$ when convenient, keeping $I_1 := \|f^*\|_1$, $I_2 := \|f^*\|_2^2$, and the homogeneous balance relation $\lambda I_2 = \mu I_1$, where $f^*(x) = \frac{1}{\lambda}((\K f^*)(x) - \mu)_+$ on $\R$). Let $[-a, a]$ be its support, and set $C := \J(f^*) = C_3^*$. By Lemma~\ref{lem:parabola}, $C > \frac{4}{5}$.
+
+\begin{proposition}[Regime~I Exclusion: $a > \frac{1}{4}$]
+\label{prop:regime1}
+No global maximizer satisfies $a \le \frac{1}{4}$.
+\end{proposition}
+\begin{proof}
+If $a \le \frac{1}{4}$, then $|x - y| \le 2a \le \frac{1}{2}$ for all $x, y \in [-a, a]$, so $(\K f^*)(x) = I_1$ identically on $[-a, a]$. By~\eqref{eq:EL_global}, $f^*$ is constant on $[-a, a]$, whence $I_2 = I_1^2/(2a)$ and $\J(f^*) = I_1^2 / (I_1 \cdot I_1/\sqrt{2a}) = \sqrt{2a} \le \frac{1}{\sqrt{2}} < \frac{4}{5} < C$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Regime~II Exclusion: $a > \frac{1}{2}$]
+\label{prop:regime2}
+No global maximizer satisfies $\frac{1}{4} < a \le \frac{1}{2}$.
+\end{proposition}
+\begin{proof}
+Suppose $\frac{1}{4} < a \le \frac{1}{2}$, and rescale so that $f^*(0) = 1$. Set $\gamma := \frac{1}{2} - a \in [0, \frac{1}{4})$, $s := a - \frac{1}{4} \in (0, \frac{1}{4}]$, and $\omega := 1/\lambda > 0$.
+\begin{itemize}
+  \item For $x \in [0, \gamma]$, we have $x + \frac{1}{2} \ge \frac{1}{2} \ge a$ and $x - \frac{1}{2} \le -a$, so $(\K f^*)(x) = I_1$ is constant; hence $f^*(x) \equiv 1$ on $[0, \gamma]$.
+  \item For $x \in (\gamma, a)$, we have $x + \frac{1}{2} > a$ (so $f^*(x+\frac{1}{2}) = 0$) and $x - \frac{1}{2} = -(\frac{1}{2}-x) \in (-a, -\gamma)$. By evenness, $\lambda (f^*)'(x) = -f^*(\frac{1}{2} - x)$.
+\end{itemize}
+Setting $u = x - \frac{1}{4} \in (-s, s)$ and decomposing $f^*(\frac{1}{4}+u) = E(u) + O(u)$ into even and odd parts gives $\lambda E'(u) = O(u)$ and $\lambda O'(u) = -E(u)$. Thus $E'' + \omega^2 E = 0$ with $E'(0) = 0$, giving $E(u) = A\cos(\omega u)$ and $O(u) = -A\sin(\omega u)$, so
+\[
+  f^*(x) \;=\; A\Bigl[\cos\!\bigl(\omega(x - \tfrac{1}{4})\bigr) - \sin\!\bigl(\omega(x - \tfrac{1}{4})\bigr)\Bigr]
+  \;=\; \sqrt{2}\,A \cos\!\left(\omega(x - \tfrac{1}{4}) + \frac{\pi}{4}\right), \qquad x \in [\gamma, a].
+\]
+Since $f^* > 0$ on $[\gamma, a)$ and $f^*(a) = 0$, the angle $\omega(x - \frac{1}{4}) + \frac{\pi}{4}$ starts at $\frac{\pi}{4} - \omega s > -\frac{\pi}{2}$ and first hits $\frac{\pi}{2}$ at $x = a$, forcing $\omega s = \frac{\pi}{4}$, i.e., $\lambda = \frac{4s}{\pi}$. Continuity at $x = \gamma$ ($u = -s$) yields $1 = f^*(\gamma) = \sqrt{2}\,A$, so $A = \frac{1}{\sqrt{2}}$.
+
+Evaluating the exact integrals on $[0, a] = [0, \gamma] \cup [\gamma, a]$ yields:
+\begin{align*}
+  \int_\gamma^a f^*(x)\dd x &= \int_{-s}^{s} \frac{1}{\sqrt{2}}\cos(\omega u)\dd u = \frac{\sqrt{2}\sin(\pi/4)}{\omega} = \lambda,\\
+  \int_\gamma^a f^*(x)^2\dd x &= \int_{-s}^{s} \frac{1}{2}\bigl(1 - \sin(2\omega u)\bigr)\dd u = s,
+\end{align*}
+so $I_2 = 2(\gamma + s) = \frac{1}{2}$ identically, $I_1 = 2(\gamma + \lambda) = \frac{1}{2} + 2s(\frac{4}{\pi} - 1)$, and $\mu = (\K f^*)(a) = \int_{-\gamma}^a f^* = 2\gamma + \lambda = \frac{1}{2} - 2s(1 - \frac{2}{\pi})$.
+Since $0 < s \le \frac{1}{4}$ and $2 < \pi < 4$:
+\[
+  \lambda I_2 \;=\; \frac{2s}{\pi} \;\le\; \frac{1}{2\pi},
+  \qquad
+  \mu \;\ge\; \frac{1}{2} - \frac{1}{2}\!\left(1 - \frac{2}{\pi}\right) = \frac{1}{\pi},
+  \qquad
+  I_1 \;=\; \frac{1}{2} + 2s\!\left(\frac{4}{\pi} - 1\right) \;>\; \frac{1}{2}.
+\]
+Therefore $\mu I_1 > \frac{1}{2\pi} \ge \lambda I_2$, contradicting the stationarity condition $\lambda I_2 = \mu I_1$ of~\eqref{eq:lam_mu}.
+\end{proof}
+
+To exclude $a \ge \frac{3}{4}$, we first prove an elementary sharp $L^2$-vs-$L^1$ convexity inequality on the outer wing $[\frac{1}{2}, a]$.
+
+\begin{lemma}[Choquet--Favard Convexity Inequality]
+\label{lem:convexity}
+Let $\delta > 0$ and let $g : [0, \delta] \to [0, \infty)$ be continuous, nonincreasing, and convex with $g(\delta) = 0$. Then
+\begin{equation}
+  \label{eq:convex_L2}
+  \int_0^\delta g(t)^2\dd t \;\ge\; \frac{4}{3\delta}\left(\int_0^\delta g(t)\dd t\right)^2
+  \qquad \text{and} \qquad
+  \int_0^\delta g(t)\dd t \;\le\; \frac{\delta}{2}\,g(0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The second inequality follows immediately from the secant bound $g(t) \le g(0)(1 - t/\delta)$ on $[0, \delta]$. For the first, since $g$ is continuous, convex, and nonincreasing on $[0, \delta]$ with $g(\delta) = 0$, its right derivative $g'_+$ is nondecreasing and nonpositive on $(0, \delta)$ (possibly with $g'_+(0^+) = -\infty$). Thus there exists a nonnegative $\sigma$-finite Borel measure $\rho$ on $(0, \delta]$---namely the distributional derivative $\mathrm{d}g'_+$ on $(0, \delta)$ plus the boundary atom $(-g'_-(\delta))\,\delta_\delta$ at $\delta$---with finite first moment $\int_{(0,\delta]} \tau\dd\rho(\tau) = g(0) < \infty$ (and hence finite second moment $\int_{(0,\delta]} \frac{\tau^2}{2}\dd\rho(\tau) = \int_0^\delta g(t)\dd t < \infty$) such that
+\[
+  g(t) \;=\; \int_t^\delta (\tau - t)\dd\rho(\tau) \;=\; \int_{(0,\delta]} (\tau - t)_+\dd\rho(\tau), \qquad t \in [0, \delta].
+\]
+(In Proposition~\ref{prop:regime4} below, $g'_+(0^+) = -f^*(0)/\lambda > -\infty$, so $\rho$ is in fact finite in our application.) By Tonelli's theorem for nonnegative measurable functions on $\sigma$-finite measure spaces, $\int_0^\delta g(t)\dd t = \int_{(0,\delta]} \frac{\tau^2}{2}\dd\rho(\tau)$, while
+\[
+  \int_0^\delta g(t)^2\dd t \;=\; \iint_{(0,\delta]^2} K_{\mathrm{cf}}(\tau,\sigma)\dd\rho(\tau)\dd\rho(\sigma),
+\]
+where for $u := \min(\tau,\sigma)$ and $v := \max(\tau,\sigma)$ ($0 < u \le v \le \delta$),
+\[
+  K_{\mathrm{cf}}(\tau,\sigma) := \int_0^u (u - t)(v - t)\dd t
+  = \frac{u^2(3v - u)}{6}.
+\]
+Comparing $K_{\mathrm{cf}}(\tau,\sigma)$ pointwise against $\frac{4}{3\delta}\cdot\frac{\tau^2}{2}\cdot\frac{\sigma^2}{2} = \frac{u^2 v^2}{3\delta}$ gives
+\[
+  K_{\mathrm{cf}}(\tau,\sigma) - \frac{u^2 v^2}{3\delta}
+  \;=\; \frac{u^2}{6\delta}\Bigl(\delta(3v - u) - 2v^2\Bigr)
+  \;=\; \frac{u^2}{6\delta}\Bigl(2v(\delta - v) + \delta(v - u)\Bigr) \;\ge\; 0
+\]
+for every $(\tau,\sigma) \in (0,\delta]^2$. Integrating against $\mathrm{d}\rho(\tau)\dd\rho(\sigma)$ yields~\eqref{eq:convex_L2}.
+\end{proof}
+
+\begin{proposition}[Regime~IV Exclusion: $a < \frac{3}{4}$]
+\label{prop:regime4}
+Every symmetric decreasing global maximizer satisfies $a < \frac{3}{4}$.
+\end{proposition}
+\begin{proof}
+Normalize to $I_1 = \|f^*\|_1 = 1$, so $\int_0^a f^* = \frac{1}{2}$, $R = \|f^*\|_2$, and $\mu = \frac{CR}{2}$. We already know $a > \frac{1}{2}$ by Propositions~\ref{prop:regime1}--\ref{prop:regime2} and $C > \frac{4}{5}$ by Lemma~\ref{lem:parabola}.
+
+\emph{Step 1: Elementary bound $a \le \frac{25}{32} < \frac{5}{6}$.} Because $f^*$ is nonincreasing on $[0, a]$ and $a > \frac{1}{2}$, its average over the rightmost interval $[a - \frac{1}{2}, a]$ of length $\frac{1}{2}$ is at most its average over $[0, a]$:
+\[
+  \mu \;=\; (\K f^*)(a) \;=\; \int_{a - 1/2}^{a} f^*(y)\dd y
+  \;\le\; \frac{1/2}{a}\int_0^a f^*(y)\dd y \;=\; \frac{1}{4a}.
+\]
+On the other hand, Cauchy--Schwarz on $[-a, a]$ yields $R = \|f^*\|_2 \ge \frac{1}{\sqrt{2a}}$. Combining these with $\mu = \frac{CR}{2}$ gives
+\[
+  \frac{C}{2\sqrt{2a}} \;\le\; \frac{CR}{2} = \mu \;\le\; \frac{1}{4a}
+  \;\Longrightarrow\;
+  a \;\le\; \frac{1}{2C^2} \;<\; \frac{1}{2(4/5)^2} \;=\; \frac{25}{32} \;<\; \frac{5}{6}.
+\]
+
+\emph{Step 2: Convexity on $[\frac{1}{2}, a]$ and SOS contradiction.} Assume for contradiction that $a \ge \frac{3}{4}$. Setting $\delta := a - \frac{1}{2}$, Step~1 gives $\delta \in [\frac{1}{4}, \frac{9}{32}] \subset [\frac{1}{4}, \frac{1}{3}]$, and in particular $a < 1$. Therefore, for every $x \in (\frac{1}{2}, a)$, we have $x + \frac{1}{2} > 1 > a$ (so $f^*(x+\frac{1}{2}) = 0$) and $x - \frac{1}{2} \in (0, \delta)$, so Theorem~\ref{thm:existence} yields
+\[
+  \lambda (f^*)'(x) \;=\; -f^*(x - \tfrac{1}{2}), \qquad x \in (\tfrac{1}{2}, a).
+\]
+Since $f^*$ is nonincreasing on $[0, \delta]$, its derivative $(f^*)'$ is nondecreasing on $(\frac{1}{2}, a)$; hence $f^*$ is convex on $[\frac{1}{2}, a]$ with $f^*(a) = 0$.
+
+Partition $[0, a]$ into $[0, \delta]$, $[\delta, \frac{1}{2}]$, and $[\frac{1}{2}, a]$ (of lengths $\delta$, $\frac{1}{2}-\delta$, and $\delta$ respectively) and define the nonnegative masses
+\[
+  M_1 := \int_0^\delta f^*, \qquad M_2 := \int_\delta^{1/2} f^*, \qquad M_3 := \int_{1/2}^a f^*.
+\]
+Notice that $\mu = \int_{a-1/2}^a f^* = M_2 + M_3 > 0$. By monotonicity of $f^*$ on $[0, \frac{1}{2}]$ and $\delta \ge \frac{1}{4} \ge \frac{1}{2} - \delta$,
+\[
+  M_1 \;\ge\; \frac{\delta}{\frac{1}{2}-\delta}\,M_2 \;\ge\; M_2,
+\]
+while by Lemma~\ref{lem:convexity} applied to $g(t) = f^*(\frac{1}{2}+t)$ on $[0, \delta]$ and $f^* \ge f^*(\frac{1}{2})$ on $[0, \delta]$,
+\[
+  M_1 \;\ge\; \delta\,f^*(\tfrac{1}{2}) \;\ge\; 2 M_3.
+\]
+Averaging these two lower bounds gives $M_1 \ge \frac{1}{2} M_2 + M_3$. Now apply Cauchy--Schwarz on $[0, \delta]$ and $[\delta, \frac{1}{2}]$, and Lemma~\ref{lem:convexity} on $[\frac{1}{2}, a]$:
+\[
+  \frac{2\mu^2}{C^2} \;=\; \frac{R^2}{2} \;=\; \int_0^a (f^*)^2
+  \;\ge\; \frac{M_1^2}{\delta} + \frac{M_2^2}{\frac{1}{2}-\delta} + \frac{4 M_3^2}{3\delta}.
+\]
+Because $\delta \in [\frac{1}{4}, \frac{1}{3}]$ implies $\frac{1}{\delta} \ge 3$ and $\frac{1}{\frac{1}{2}-\delta} \ge 4$, while $C > \frac{4}{5}$ implies $\frac{2}{C^2} < \frac{25}{8}$, we obtain
+\begin{align*}
+  0 \;=\; \frac{R^2}{2} - \frac{2\mu^2}{C^2}
+  &>\; 3 M_1^2 + 4 M_2^2 + 4 M_3^2 - \frac{25}{8}(M_2 + M_3)^2 \\
+  &\ge\; \frac{3}{4}(M_2 + 2M_3)^2 + 4 M_2^2 + 4 M_3^2 - \frac{25}{8}(M_2 + M_3)^2 \\
+  &=\; \frac{13}{8}(M_2 - M_3)^2 + \frac{9}{4} M_3^2 \;>\; 0,
+\end{align*}
+since $(M_2, M_3) \neq (0, 0)$ (as $M_2 + M_3 = \mu > 0$). This contradiction forces $a < \frac{3}{4}$.
+\end{proof}
+
+% ====================================================================
+\section{Exact Coupled Three-Region Delay-Differential Solution}
+\label{sec:ode}
+
+By Section~\ref{sec:localization}, every symmetric decreasing global maximizer $f^*$ has support $[-a, a]$ with $a = \frac{1}{2} + \delta$ and $\delta \in (0, \frac{1}{4})$. Rescale $f^*$ so that $f^*(0) = 1$, and set $\omega := 1/\lambda > 0$.
+
+\begin{theorem}[Exact Algebraic Parametrization of Regime~III Solutions]
+\label{thm:ode}
+Let $f^* : \R \to [0,\infty)$ be any continuous, even, nonincreasing function supported on $[-a, a]$ with $a = \frac{1}{2}+\delta$, $\delta \in (0, \frac{1}{4})$, $f^*(0) = 1$, $f^* > 0$ on $(-a, a)$, $f^*(\pm a) = 0$, satisfying $\lambda f^*(x) + \mu = (\K f^*)(x)$ on $[-a, a]$ for some $\lambda, \mu > 0$. Then there exists a unique parameter $t \in (0, 1/\sqrt{2})$ such that, with $\phi := \arctan t$, $\theta := \frac{\pi}{4} - \arctan(\sqrt{2}\,t)$, $\omega = \omega(t)$ as in~\eqref{eq:omega_def}, $\delta = \frac{\phi}{\sqrt{2}\,\omega}$, $A = \sqrt{\frac{1+2t^2}{2(1+t^2)}}$, and $c = \frac{t}{\sqrt{2(1+t^2)}}$, $f^*$ is given identically by~\eqref{eq:fstar_def} (with $t$ in place of $t^*$). Furthermore, its exact norms and threshold are
+\begin{equation}
+  \label{eq:exact_norms}
+  I_1 = \frac{2\,Q(t)}{\omega\sqrt{1+t^2}}, \qquad
+  I_2 = A^2 = \frac{1 + 2t^2}{2(1 + t^2)}, \qquad
+  \mu = \frac{P(t)}{\omega\sqrt{1+t^2}},
+\end{equation}
+and the stationarity condition $\lambda I_2 = \mu I_1$ holds if and only if $G(t) = 0$.
+\end{theorem}
+\begin{proof}
+Since $0 < \delta < \frac{1}{4}$, the four open intervals $(0, \delta)$, $(\delta, \frac{1}{2}-\delta)$, $(\frac{1}{2}-\delta, \frac{1}{2})$, and $(\frac{1}{2}, \frac{1}{2}+\delta)$ partition $(0, a)$ cleanly.
+
+\emph{Step 1: Coupled core-and-wing system on $[0, \delta]$.} Define $u(s) := f^*(s)$, $v(s) := f^*(\frac{1}{2}-s)$, and $w(s) := f^*(\frac{1}{2}+s)$ for $s \in [0, \delta]$. For $s \in (0, \delta)$, we have $1 - s > \frac{3}{4} > a$ and $1 + s > a$, so $f^*(1\pm s) = 0$. Using $\lambda (f^*)'(x) = f^*(x+\frac{1}{2}) - f^*(x-\frac{1}{2})$ and evenness of $f^*$:
+\begin{equation}
+  \label{eq:coupled_ode}
+  \lambda u'(s) = w(s) - v(s), \qquad
+  \lambda v'(s) = u(s), \qquad
+  \lambda w'(s) = -u(s), \qquad s \in (0, \delta).
+\end{equation}
+Continuity at $s = 0$ gives $u(0) = 1$ and $v(0) = w(0) =: c = f^*(\frac{1}{2})$, whence $\lambda u'(0^+) = w(0) - v(0) = 0$. Adding the last two equations in~\eqref{eq:coupled_ode} yields the conserved sum $v(s) + w(s) \equiv 2c$, while subtracting them yields $\lambda(w - v)' = -2u$, so $u''(s) + 2\omega^2 u(s) = 0$ on $(0, \delta)$ with $u(0) = 1$, $u'(0^+) = 0$. By uniqueness of linear ODEs,
+\[
+  u(s) = \cos(\sqrt{2}\,\omega s), \qquad
+  v(s) = c + \frac{1}{\sqrt{2}}\sin(\sqrt{2}\,\omega s), \qquad
+  w(s) = c - \frac{1}{\sqrt{2}}\sin(\sqrt{2}\,\omega s).
+\]
+Set $\phi := \sqrt{2}\,\omega\delta > 0$. The boundary condition $0 = f^*(a) = w(\delta)$ uniquely fixes $c = \frac{1}{\sqrt{2}}\sin\phi$. Since $u(s) = \cos(\sqrt{2}\,\omega s) > 0$ on $[0, \delta]$ (as $\delta < a$), we must have $0 < \phi < \frac{\pi}{2}$.
+
+\emph{Step 2: Middle plateau $[\delta, \frac{1}{2}-\delta]$.} For $x \in (\delta, \frac{1}{2}-\delta)$, we have $x + \frac{1}{2} \in (a, 1-\delta)$ (so $f^*(x+\frac{1}{2}) = 0$) and $\frac{1}{2}-x \in (\delta, \frac{1}{2}-\delta)$, so $\lambda(f^*)'(x) = -f^*(\frac{1}{2}-x)$. Exactly as in Proposition~\ref{prop:regime2}, decomposing around $x = \frac{1}{4}$ yields
+\[
+  f^*(x) = A\Bigl[\cos\!\bigl(\omega(x - \tfrac{1}{4})\bigr) - \sin\!\bigl(\omega(x - \tfrac{1}{4})\bigr)\Bigr]
+  = \sqrt{2}\,A\cos\!\left(\omega(x - \tfrac{1}{4}) + \frac{\pi}{4}\right),
+  \qquad x \in [\delta, \tfrac{1}{2}-\delta].
+\]
+Set $\theta := \omega(\frac{1}{4} - \delta) > 0$. Since $f^*(x) > 0$ for all $x \in [\delta, \frac{1}{2}-\delta]$, evaluating at $x = \frac{1}{4}$ gives $A > 0$, and positivity up to $x = \frac{1}{2}-\delta$ forces $\theta + \frac{\pi}{4} < \frac{\pi}{2}$, i.e., $0 < \theta < \frac{\pi}{4}$.
+
+\emph{Step 3: Continuity matching and single-parameter collapse.} Continuity of $f^*$ at $x = \delta$ and $x = \frac{1}{2}-\delta$ reads
+\[
+  A(\cos\theta + \sin\theta) = u(\delta) = \cos\phi, \qquad
+  A(\cos\theta - \sin\theta) = v(\delta) = \sqrt{2}\sin\phi.
+\]
+Dividing the second equation by the first eliminates $A$ and yields
+\[
+  \tan\!\left(\frac{\pi}{4} - \theta\right) = \frac{\cos\theta - \sin\theta}{\cos\theta + \sin\theta} = \sqrt{2}\tan\phi.
+\]
+Setting $t := \tan\phi > 0$, the constraint $0 < \theta < \frac{\pi}{4}$ is equivalent to $0 < \sqrt{2}\,t < 1$, i.e., $t \in (0, 1/\sqrt{2})$, and determines $\theta = \frac{\pi}{4} - \arctan(\sqrt{2}\,t)$ explicitly. Moreover, $\frac{\omega}{4} = \theta + \frac{\phi}{\sqrt{2}}$ yields $\omega = \omega(t) = \pi - 4\arctan(\sqrt{2}\,t) + 2\sqrt{2}\arctan t$ and $\delta = \frac{\phi}{\sqrt{2}\,\omega}$. Since $\cos\phi = (1+t^2)^{-1/2}$, $\sin\phi = t(1+t^2)^{-1/2}$, $\cos\theta + \sin\theta = \sqrt{2}\cos(\frac{\pi}{4}-\theta) = \sqrt{2}(1+2t^2)^{-1/2}$, and $\sin\theta = (1-\sqrt{2}\,t)/\sqrt{2(1+2t^2)}$, we obtain the pure algebraic formulas
+\[
+  A = \frac{\cos\phi}{\cos\theta + \sin\theta} = \sqrt{\frac{1 + 2t^2}{2(1 + t^2)}}, \qquad
+  c = \frac{\sin\phi}{\sqrt{2}} = \frac{t}{\sqrt{2(1 + t^2)}}.
+\]
+
+\emph{Step 4: Exact integration and cancellation of $\delta$ in $I_2$.} Integrating over the four subintervals of $[0, a]$:
+\begin{align*}
+  \int_0^\delta u &= \frac{\sin\phi}{\sqrt{2}\,\omega} = \frac{t}{\sqrt{2}\,\omega\sqrt{1+t^2}}, \\
+  \int_\delta^{1/2-\delta} f^* &= \frac{2A\sin\theta}{\omega} = \frac{1 - \sqrt{2}\,t}{\omega\sqrt{1+t^2}}, \\
+  \int_{1/2-\delta}^a f^* &= \int_0^\delta (v + w) = 2c\delta = \frac{t\,\phi}{\omega\sqrt{1+t^2}}.
+\end{align*}
+Summing gives $\frac{1}{2} I_1 = \frac{1 - t/\sqrt{2} + t\phi}{\omega\sqrt{1+t^2}} = \frac{Q(t)}{\omega\sqrt{1+t^2}}$ and $\mu = (\K f^*)(a) = \int_\delta^a f^* = \frac{1 - \sqrt{2}\,t + t\phi}{\omega\sqrt{1+t^2}} = \frac{P(t)}{\omega\sqrt{1+t^2}}$.
+Furthermore, verifying the integral equation at $x = 0$ confirms zero residual identically for every $t \in (0, 1/\sqrt{2})$: since $\int_0^\delta v(s)\dd s = c\delta + \frac{1-\cos\phi}{2\omega}$, we have
+\begin{align*}
+  (\K f^*)(0) - \lambda - \mu
+  &\;=\; 2\!\left(\int_0^\delta u + \int_\delta^{1/2-\delta} f^* + \int_0^\delta v\right) - \frac{1}{\omega} - \left(\int_\delta^{1/2-\delta} f^* + 2c\delta\right) \\
+  &\;=\; \frac{\sqrt{2}\sin\phi + (\cos\phi - \sqrt{2}\sin\phi) + (1 - \cos\phi) - 1}{\omega} \;=\; 0.
+\end{align*}
+Hence the integrated equation $\lambda f^* + \mu = \K f^*$ holds everywhere on $[-a, a]$ for every $t \in (0, 1/\sqrt{2})$ (and $(\K f^*)(x) < \mu$ for $|x| > a$ because $\K f^*$ is strictly decreasing on $[a, a + \frac{1}{2}]$ and identically $0 < \mu$ on $[a + \frac{1}{2}, \infty)$).
+
+For the $L^2$ norm, setting $k := \sqrt{2}\,\omega$ so $k\delta = \phi$:
+\begin{align*}
+  \int_0^\delta u^2 &= \frac{\delta}{2} + \frac{\sin(2\phi)}{4k}, \\
+  \int_{1/2-\delta}^a (f^*)^2 &= \int_0^\delta (v^2 + w^2) = \int_0^\delta \bigl(2c^2 + \sin^2(ks)\bigr)\dd s
+  = 2c^2\delta + \frac{\delta}{2} - \frac{\sin(2\phi)}{4k}, \\
+  \int_\delta^{1/2-\delta} (f^*)^2 &= A^2\!\left(\frac{1}{2} - 2\delta\right).
+\end{align*}
+Remarkably, not only does $\frac{\sin(2\phi)}{4k}$ cancel between $u^2$ and $v^2 + w^2$, but also $1 + 2c^2 = 1 + \frac{t^2}{1+t^2} = \frac{1+2t^2}{1+t^2} = 2A^2$, so all $\delta$-terms cancel completely:
+\[
+  I_2 \;=\; 2\!\left(\delta(1 + 2c^2) + A^2\!\left(\tfrac{1}{2} - 2\delta\right)\right)
+  \;=\; 2\!\left(2A^2\delta + \tfrac{1}{2}A^2 - 2A^2\delta\right) \;=\; A^2 \;=\; \frac{1 + 2t^2}{2(1 + t^2)}.
+\]
+Finally, multiplying $\lambda I_2 - \mu I_1$ by $2\omega^2(1 + t^2) > 0$ yields
+\[
+  2\omega^2(1+t^2)(\lambda I_2 - \mu I_1)
+  \;=\; \omega(t)(1 + 2t^2) - 4\,P(t)\,Q(t) \;=\; G(t),
+\]
+so $\lambda I_2 = \mu I_1 \iff G(t) = 0$. At any root $t^*$ of $G(t) = 0$, we have $\langle f^*, \K f^* \rangle = \lambda I_2 + \mu I_1 = 2\lambda I_2$, and hence
+\[
+  \J(f^*) = \frac{2\lambda I_2}{I_1\sqrt{I_2}} = \frac{2\sqrt{I_2}}{\omega I_1}
+  = \frac{\sqrt{2(1+2(t^*)^2)}}{2\,Q(t^*)}. \qedhere
+\]
+\end{proof}
+
+% ====================================================================
+\section{Global Strict Monotonicity, Uniqueness, and Discrete Corollary}
+\label{sec:uniqueness}
+
+\begin{proposition}[Global Strict Monotonicity and Unique Root of $G(t)$]
+\label{prop:monotone}
+The function $G : [0, 1/\sqrt{2}] \to \R$ defined in~\eqref{eq:G_def} satisfies $G(0) = \pi - 4 < 0$, $G(1/\sqrt{2}) > \frac{3}{2} > 0$, and $G'(t) > \frac{2}{5} > 0$ for every $t \in [0, 1/\sqrt{2}]$. Consequently, $G(t) = 0$ has a unique root $t^* \in (0, 1/\sqrt{2})$.
+\end{proposition}
+\begin{proof}
+Differentiating~\eqref{eq:omega_def} yields the cancellation
+\[
+  \omega'(t) \;=\; -\frac{4\sqrt{2}}{1 + 2t^2} + \frac{2\sqrt{2}}{1 + t^2}
+  \;=\; -\frac{2\sqrt{2}}{(1 + 2t^2)(1 + t^2)},
+\]
+so $\frac{\mathrm{d}}{\mathrm{d}t}\bigl[\omega(t)(1+2t^2)\bigr] = 4t\,\omega(t) - \frac{2\sqrt{2}}{1+t^2}$. Meanwhile, setting $h(t) := \arctan t + \frac{t}{1+t^2}$, we have $P'(t) = h(t) - \sqrt{2}$ and $Q'(t) = h(t) - \frac{1}{\sqrt{2}}$, and therefore
+\begin{equation}
+  \label{eq:dG}
+  G'(t) \;=\; 4t\,\omega(t) - \frac{2\sqrt{2}}{1+t^2} - 4\bigl(P'(t)\,Q(t) + P(t)\,Q'(t)\bigr).
+\end{equation}
+Using $P(t) = Q(t) - \frac{t}{\sqrt{2}}$ and $P'(t) = Q'(t) - \frac{1}{\sqrt{2}}$ yields $P'Q + PQ' = -\frac{Q}{\sqrt{2}} + (P + Q)Q'$, which cancels the leading $2\sqrt{2}$ term near $t = 0$ and rewrites~\eqref{eq:dG} identically as
+\begin{equation}
+  \label{eq:dG_cancel}
+  G'(t) \;=\; 4t\,\omega(t) + 2\sqrt{2}\!\left(Q(t) - \frac{1}{1 + t^2}\right) - 4\bigl(P(t) + Q(t)\bigr)\,Q'(t).
+\end{equation}
+
+\emph{Endpoint signs.} Clearly $G(0) = \pi - 4 < 0$. For $t \ge 0$, differentiating $r(t) := \arctan t - \frac{t}{1+t^2/3}$ gives $r'(t) = \frac{4t^4}{9(1+t^2)(1+t^2/3)^2} \ge 0$ with $r(0) = 0$, so $\arctan t \ge \frac{t}{1+t^2/3}$. At $t = 1/\sqrt{2}$, this yields $\alpha := \arctan(1/\sqrt{2}) \ge \frac{3\sqrt{2}}{7} > 0.606 > \frac{3}{5}$, while the alternating Taylor bound gives $\alpha < \frac{1}{\sqrt{2}} - \frac{1}{6\sqrt{2}} + \frac{1}{20\sqrt{2}} = \frac{53}{60\sqrt{2}} < 0.625 = \frac{5}{8}$. Since $\omega(1/\sqrt{2}) = 2\sqrt{2}\,\alpha$, $P(1/\sqrt{2}) = \frac{\alpha}{\sqrt{2}}$, and $Q(1/\sqrt{2}) = \frac{1}{2} + \frac{\alpha}{\sqrt{2}}$, we obtain
+\[
+  G(1/\sqrt{2}) \;=\; 4\sqrt{2}\,\alpha - 2\alpha\!\left(\frac{1}{\sqrt{2}} + \alpha\right)
+  \;=\; \alpha\bigl(3\sqrt{2} - 2\alpha\bigr)
+  \;>\; \frac{3}{5}(4.24 - 1.25) \;=\; 1.794 \;>\; \frac{3}{2}.
+\]
+
+\emph{Uniform elementary bounds on $[0, 1/\sqrt{2}]$.} Since $h'(t) = \frac{2}{(1+t^2)^2} > 0$, $h$ increases strictly from $h(0) = 0$ to $h(1/\sqrt{2}) = \alpha + \frac{\sqrt{2}}{3} < 0.625 + 0.472 = 1.097 < 1.10 < \sqrt{2}$. Hence $P'(t) = h(t) - \sqrt{2} < -0.31 < 0$ everywhere on $[0, 1/\sqrt{2}]$, so $P$ decreases strictly from $P(0) = 1$ to $P(1/\sqrt{2}) = \frac{\alpha}{\sqrt{2}} > 0.428 > 0$. Likewise $\omega'(t) < 0$ implies $\omega(t) \ge \omega(1/\sqrt{2}) = 2\sqrt{2}\,\alpha > 1.714$. For $Q$, using $\arctan t \ge \frac{t}{1+t^2/3}$ gives $Q(t) \ge q(t) := 1 - \frac{t}{\sqrt{2}} + \frac{t^2}{1+t^2/3}$. Since $q''(t) = \frac{2(1 - t^2)}{(1+t^2/3)^3} > 0$ on $[0, 1/\sqrt{2}]$, $q$ is strictly convex; evaluating its tangent line at $t = \frac{2}{5}$ gives $q(\frac{2}{5}) = 1 - \frac{\sqrt{2}}{5} + \frac{12}{79} > 1 - 0.283 + 0.151 = 0.868$ and $0 < q'(\frac{2}{5}) = -\frac{1}{\sqrt{2}} + \frac{4500}{6241} < 0.014$, whence for all $t \in [0, 1/\sqrt{2}]$,
+\[
+  Q(t) \;\ge\; q(t) \;\ge\; q(\tfrac{2}{5}) + q'(\tfrac{2}{5})(t - \tfrac{2}{5})
+  \;>\; 0.868 - 0.014(0.4) \;=\; 0.8624 \;>\; 0.86.
+\]
+
+\emph{Four-subinterval proof of $G'(t) > \frac{2}{5}$.} We partition $[0, 1/\sqrt{2}]$ into four elementary subintervals and verify a wide positive margin on each:
+\begin{itemize}
+  \item \emph{On $[0, \frac{1}{6}]$ (using~\eqref{eq:dG_cancel}):} $h(t) \le h(\frac{1}{6}) < \frac{1}{6} + \frac{6}{37} < 0.330$, so $-Q'(t) > 0.707 - 0.330 = 0.377$. Moreover $Q(t) \ge 1 - \frac{1}{6\sqrt{2}} > 0.882$, $P(t) \ge 1 - \frac{\sqrt{2}}{6} > 0.764$, $Q(t) - \frac{1}{1+t^2} > 0.882 - 1 = -0.118$, and $4t\omega(t) \ge 0$, giving
+  \[
+    G'(t) \;>\; 2\sqrt{2}(-0.118) + 4(0.764 + 0.882)(0.377) \;>\; -0.334 + 2.482 \;=\; 2.148 \;>\; 2.
+  \]
+  \item \emph{On $[\frac{1}{6}, \frac{1}{3}]$ (using~\eqref{eq:dG_cancel}):} $h(t) \le h(\frac{1}{3}) < \frac{1}{3} + \frac{3}{10} = \frac{19}{30} < 0.634$, so $-Q'(t) > 0.707 - 0.634 = 0.073$. Since $4t\omega(t) \ge \frac{2}{3}(1.714) > 1.142$, $Q(t) - \frac{1}{1+t^2} > 0.862 - \frac{36}{37} > -0.111$, and $P(t) \ge P(\frac{1}{3}) > 1 - 0.472 + 0.107 = 0.635$,
+  \begin{align*}
+    G'(t) &\;>\; 1.142 + 2\sqrt{2}(-0.111) + 4(0.635 + 0.862)(0.073) \\
+          &\;>\; 1.142 - 0.314 + 0.437 \;=\; 1.265 \;>\; 1.
+  \end{align*}
+  \item \emph{On $[\frac{1}{3}, \frac{1}{2}]$ (using~\eqref{eq:dG}):} $4t\omega(t) \ge \frac{4}{3}(1.714) > 2.285$, $-\frac{2\sqrt{2}}{1+t^2} \ge -\frac{2\sqrt{2}}{10/9} > -2.546$, $-4P'(t)Q(t) > 4(0.31)(0.862) > 1.068$, $P(t) \le P(\frac{1}{3}) < 0.636$, and $Q'(t) \le h(\frac{1}{2}) - \frac{1}{\sqrt{2}} < 0.464 + 0.400 - 0.707 = 0.157$, whence
+  \[
+    G'(t) \;>\; 2.285 - 2.546 + 1.068 - 4(0.636)(0.157) \;>\; 0.407 \;>\; \frac{2}{5}.
+  \]
+  \item \emph{On $[\frac{1}{2}, 1/\sqrt{2}]$ (using~\eqref{eq:dG}):} we have $4t\omega(t) \ge 2(1.714) = 3.428$, $-\frac{2\sqrt{2}}{1+t^2} \ge -\frac{2\sqrt{2}}{5/4} > -2.263$, $-4P'(t)Q(t) > 1.068$, $P(t) \le P(\frac{1}{2}) < 1 - 0.707 + 0.232 = 0.525$, and $Q'(t) \le h(1/\sqrt{2}) - 1/\sqrt{2} < 1.10 - 0.707 = 0.393$, whence
+  \[
+    G'(t) \;>\; 3.428 - 2.263 + 1.068 - 4(0.525)(0.393) \;>\; 1.407 \;>\; 1.
+  \]
+\end{itemize}
+Thus $G'(t) > \frac{2}{5} > 0$ on all of $[0, 1/\sqrt{2}]$, so $G(t) = 0$ has a unique root $t^* \in (0, 1/\sqrt{2})$.
+\end{proof}
+
+\begin{remark}[Sharper Exact-Rational Monotonicity Certificate]
+\label{rem:c05}
+The analytic proof of Proposition~\ref{prop:monotone} requires no computer assistance. Independently, partitioning $[0, \frac{7072}{10000}] \supset [0, 1/\sqrt{2}]$ into $128$ uniform rational subintervals and evaluating~\eqref{eq:dG} in AST-pure rational interval arithmetic (Certificate~\texttt{C05} in \texttt{scripts/\allowbreak verify\_zero\_float.py}) certifies the sharper uniform lower bound $G'(t) \ge 3.2288601665 > 3$ on $[0, 1/\sqrt{2}]$, close to the true numerical minimum $\min_{t\in[0,1/\sqrt{2}]} G'(t) \approx 3.32232$ attained near $t \approx 0.47942$.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_monotonicity_phase_diagram.png}
+\caption{\textbf{(a)} The transcendental balance function $G(t)$ on $[0, 1/\sqrt{2}]$, strictly increasing with numerical minimum $\min G'(t) \approx 3.3223$ (and 128-slice exact-$\Q$ certified lower bound $G'(t) \ge 3.2288 > 3$) and unique root $t^* \approx 0.17854$. \textbf{(b)} Complete support-radius phase diagram covering all four regimes: Regime~I ($a \le \frac{1}{4}$), Regime~II ($\frac{1}{4} < a \le \frac{1}{2}$), Regime~III ($\frac{1}{2} < a < \frac{3}{4}$, containing the exact extremizer at $a^* \approx 0.54711$), and Regime~IV ($a \ge \frac{3}{4}$, excluded by SOS), compared against the standing bounds of Barnard--Steinerberger (2020) and Madrid--Ramos (2021).}
+\label{fig:phase}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Theorem~\ref{thm:existence}, a symmetric decreasing global maximizer $f^*$ exists and satisfies~\eqref{eq:EL_global}--\eqref{eq:lam_mu} on its support $[-a, a]$. By Propositions~\ref{prop:regime1}, \ref{prop:regime2}, and~\ref{prop:regime4}, necessarily $\frac{1}{2} < a < \frac{3}{4}$. By Theorem~\ref{thm:ode}, up to positive scaling, $f^*$ belongs to the one-parameter family indexed by $t \in (0, 1/\sqrt{2})$ with $G(t) = 0$. By Proposition~\ref{prop:monotone}, $t = t^*$ is unique, and therefore $C_3^* = \J(f^*)$ is given by~\eqref{eq:C3_formula} with $f^*$ as in~\eqref{eq:fstar_def}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniqueness}]
+Let $f \in L^1(\R)\cap L^2(\R)\setminus\{0\}$ satisfy $\J(f) = C_3^*$. Then $g := |f|$ and its symmetric decreasing rearrangement $g^\#$ both satisfy $\J(g) = \J(g^\#) = C_3^*$, with
+\[
+  \langle f, \K f \rangle \;=\; \langle g, \K g \rangle \;=\; \langle g^\#, \K g^\# \rangle.
+\]
+By Theorem~\ref{thm:main} and Proposition~\ref{prop:monotone}, there exists $\beta > 0$ such that $g^\# = \beta f^*$ a.e.; without loss of generality rescale so $\beta = 1$, i.e., $g^\# = f^*$ a.e. Note that $f^*$ is continuous and strictly decreasing on $[0, a^*]$ with $2a^* > 1$ (since $a^* = 0.5471075\ldots > \frac{1}{2}$).
+
+\emph{Step 1: Uniqueness of $|f|$ up to translation via Burchard's theorem.} Since $g^\# = f^* \le 1$ a.e., we have $0 \le g \le 1$ a.e., and the layer-cake representation $g(x) = \int_0^1 \mathbf{1}_{E_r}(x)\dd r$ holds for a.e.\ $x \in \R$, where $E_r := \{x \in \R : g(x) > r\}$ has measure $|E_r| = |\{f^* > r\}| \in (0, 2a^*)$ for every $r \in (0, 1)$. By Fubini's theorem,
+\[
+  \langle g, \K g \rangle \;=\; \int_0^1 \int_0^1 \langle \mathbf{1}_{E_s}, \K \mathbf{1}_{E_r} \rangle\dd s\dd r
+  \;\le\; \int_0^1 \int_0^1 \langle \mathbf{1}_{E_s^\#}, \K \mathbf{1}_{E_r^\#} \rangle\dd s\dd r
+  \;=\; \langle f^*, \K f^* \rangle.
+\]
+Equality forces $\langle \mathbf{1}_{E_s}, \K \mathbf{1}_{E_r} \rangle = \langle \mathbf{1}_{E_s^\#}, \K \mathbf{1}_{E_r^\#} \rangle$ for almost every $(s, r) \in (0, 1)^2$. By Fubini's theorem, there exists a full-measure subset $R_0 \subset (0, 1)$ such that for every $r \in R_0$, the slice $S_r := \{s \in (0, 1) : \langle \mathbf{1}_{E_s}, \K \mathbf{1}_{E_r} \rangle = \langle \mathbf{1}_{E_s^\#}, \K \mathbf{1}_{E_r^\#} \rangle\}$ has full measure in $(0, 1)$.
+
+Because $f^*$ is continuous and strictly decreasing on $[0, a^*]$ with $2a^* > 1$ (and $2a^* < 2$), the map $s \mapsto |E_s|$ maps $(0, 1)$ continuously onto $(0, 2a^*)$. For any $r \in R_0$, let $\ell_2 := |E_r| \in (0, 2a^*)$ and consider the nonempty open set
+\[
+  U_r \;:=\; \bigl\{s \in (0, 1) : 1 < |E_s| < \min(2a^*,\, 1 + \ell_2)\bigr\}.
+\]
+For every $s \in U_r \cap S_r$ (a positive-measure set), setting $\ell_1 := |E_s|$, the three lengths $(\ell_1, \ell_2, 1)$ satisfy all three \emph{strict triangle inequalities}:
+\[
+  \ell_1 + \ell_2 > 1, \qquad \ell_1 + 1 > \ell_2 \quad(\text{since } \ell_1 + 1 > 2 > 2a^* \ge \ell_2), \qquad \ell_2 + 1 > \ell_1.
+\]
+Since the kernel interval $[-\frac{1}{2}, \frac{1}{2}]$ is centered at $0$, Burchard's characterization of equality in the one-dimensional three-set Riesz rearrangement inequality~\cite[Theorem~1]{Burchard1996} (see also~\cite[Theorem~3.9]{LiebLoss2001}) implies that $E_s$ and $E_r$ are both intervals (up to null sets) with centers $x_0(s)$ and $x_0(r)$ satisfying $x_0(s) - x_0(r) = 0$, i.e., $x_0(r) = x_0(s)$.
+
+To show that $x_0(r)$ is independent of $r \in R_0$, let $r_1, r_2 \in R_0$ be arbitrary. Because $2a^* > 1$ and $|E_{r_1}|, |E_{r_2}| > 0$, the open intersection
+\[
+  U_{r_1} \cap U_{r_2} \;=\; \bigl\{s \in (0, 1) : 1 < |E_s| < \min(2a^*,\, 1 + |E_{r_1}|,\, 1 + |E_{r_2}|)\bigr\}
+\]
+is nonempty and therefore has positive measure. Since $S_{r_1} \cap S_{r_2}$ has full measure in $(0, 1)$, we may pick a single $s \in U_{r_1} \cap U_{r_2} \cap S_{r_1} \cap S_{r_2}$, for which Burchard's theorem yields $x_0(r_1) = x_0(s) = x_0(r_2)$. Hence there is a single constant $x_0 \in \R$ such that every superlevel set $E_r$ ($r \in R_0$) agrees up to a null set with $(x_0 - |E_r|/2, x_0 + |E_r|/2)$, whence $g(x) = f^*(x - x_0)$ for a.e.\ $x \in \R$.
+
+\emph{Step 2: Constant sign.} Translating so $x_0 = 0$, we have $|f| = f^*$ a.e.\ and
+\[
+  \iint_{|x-y|\le 1/2} \bigl(f^*(x)f^*(y) - f(x)f(y)\bigr)\dd x\dd y \;=\; 0.
+\]
+Since $f^*(x)f^*(y) \ge f(x)f(y)$ everywhere, we must have $f(x)f(y) = f^*(x)f^*(y) > 0$ for a.e.\ $(x, y) \in (-a^*, a^*)^2$ with $|x - y| \le \frac{1}{2}$. Partition $(-a^*, a^*)$ into $P_+ = \{x \in (-a^*, a^*) : f(x) > 0\}$ and $P_- = \{x \in (-a^*, a^*) : f(x) < 0\}$, and set $I_0 := (-\frac{1}{4}, \frac{1}{4})$. Since $|x - y| \le \frac{1}{2}$ for all $x, y \in I_0$, we have $|(P_+ \cap I_0) \times (P_- \cap I_0)| = 0$, so either $|P_+ \cap I_0| = 0$ or $|P_- \cap I_0| = 0$. Without loss of generality $|P_- \cap I_0| = 0$, so $f > 0$ a.e.\ on $I_0$. Now for every $x \in (-a^*, a^*)$, the intersection $(x - \frac{1}{2}, x + \frac{1}{2}) \cap I_0$ is a nonempty open interval because $a^* - \frac{1}{2} = \delta^* < \frac{1}{4}$; hence $|P_- \cap (-a^*, a^*)| = 0$, proving $f = f^*$ a.e.\ (or $f = -f^*$ a.e.\ in the opposite case).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:discrete}]
+\emph{(a) Window scaling.} Given $L > 0$ and $f \in L^1(\R)\cap L^2(\R)$, define $\tilde{f}(u) := f(2Lu)$. Then $\|\tilde{f}\|_1 = (2L)^{-1}\|f\|_1$, $\|\tilde{f}\|_2 = (2L)^{-1/2}\|f\|_2$, and substituting $x = 2Lu$, $t = 2Ls$ gives
+\begin{align*}
+  \int_{-L}^{L}\int_{\R} f(x)f(x+t)\dd x\dd t
+  &\;=\; (2L)^2 \int_{-1/2}^{1/2}\int_{\R} \tilde{f}(u)\tilde{f}(u+s)\dd u\dd s \\
+  &\;\le\; (2L)^2 C_3^* \|\tilde{f}\|_1 \|\tilde{f}\|_2
+  \;=\; \sqrt{2L}\,C_3^* \|f\|_1 \|f\|_2,
+\end{align*}
+with equality characterization inherited directly from Theorem~\ref{thm:uniqueness}.
+
+\emph{(b) Sharp discrete inequality.} Fix an integer $N \ge 1$, set $h := \frac{1}{2N}$, and associate to any $w \in \ell^1(\Z)\cap \ell^2(\Z)$ the piecewise-constant function $f_w(x) := w_k$ on $I_k := [(k - \frac{1}{2})h, (k + \frac{1}{2})h)$ ($k \in \Z$). Then $\|f_w\|_1 = h\|w\|_1$ and $\|f_w\|_2 = \sqrt{h}\,\|w\|_2$. For any $k, m \in \Z$ with $j := m - k$, a direct evaluation of the overlap area $\iint_{I_k \times I_m} \mathbf{1}_{|x-y| \le Nh}\dd y\dd x$ gives:
+\begin{itemize}
+  \item $h^2$ when $|j| < N$ (since $|x-y| \le (|j|+1)h \le Nh$ on all of $I_k \times I_m$),
+  \item $\frac{1}{2} h^2$ when $|j| = N$ (the region $\{|x-y| \le Nh\}$ cuts $I_k \times I_m$ exactly along its diagonal),
+  \item $0$ when $|j| > N$ (since $|x-y| \ge (|j|-1)h \ge Nh$ with strict inequality on the interior).
+\end{itemize}
+Summing over all $(k, m) \in \Z^2$ yields $\langle f_w, \K f_w \rangle = h^2 S_N(w)$. Applying Theorem~\ref{thm:main} to $f_w$, dividing by $h^2$, and using $h^{-1/2} = \sqrt{2N}$ gives~\eqref{eq:discrete_ineq}. Taking $w = \mathbf{1}_A$ for a finite set $A \subset \Z$ yields the finite-set corollary. Finally, sampling $w^{(N)}_k := f^*(k/(2N))$ gives piecewise-constant Riemann approximations $f_{w^{(N)}} \to f^*$ in both $L^1(\R)$ and $L^2(\R)$ as $N \to \infty$ (since $f^*$ is continuous and compactly supported), so $S_N(w^{(N)}) / (\sqrt{2N}\|w^{(N)}\|_1\|w^{(N)}\|_2) = \J(f_{w^{(N)}}) \to \J(f^*) = C_3^*$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_discrete_convergence_history.png}
+\caption{\textbf{(a)} Asymptotic sharpness of the discrete inequality~\eqref{eq:discrete_ineq}: sampled $f^*$ weights converge rapidly to $C_3^* \approx 0.80559$, strictly exceeding the optimal interval-indicator limit $\frac{4}{3\sqrt{3}} \approx 0.76980$. \textbf{(b)} Complete collapse of historical upper and lower bounds to the exact constant $C_3^*$.}
+\label{fig:discrete}
+\end{figure}
+
+% ====================================================================
+\section{Three-Layer Formal and Exact-Rational Verification}
+\label{sec:verification}
+
+To eliminate any possibility of numerical drift, hidden circularity, or algebraic slips, all quantitative claims and algebraic steps are independently verified across three complementary layers in the public MIT companion repository:
+\begin{center}
+  \url{https://github.com/lluiseriksson/barnard-steinerberger-l1-l2-sharp}.
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{Layer 1 --- AST-Pure Zero-Float Exact-$\Q$ Certification} (\texttt{verify\_zero\_float.py}):
+  Uses exclusively Python \texttt{int} and \texttt{fractions.\allowbreak Fraction} (constructed via \texttt{Fraction(p, q)}), with a self-audit (\texttt{C10}) verifying \texttt{0} float literals, \texttt{0} \texttt{float()} calls, \texttt{0} \texttt{ast.Div} nodes, \texttt{0} \texttt{ast.Pow} nodes, and \texttt{0} numeric imports (\texttt{math}, \texttt{numpy}, \texttt{scipy}, \texttt{sympy}, \texttt{mpmath}, \texttt{decimal}). Exact Machin/Gregory--Leibniz alternating series and integer Newton \texttt{isqrt} with outward-rounded integer scaling certify ten checks (\texttt{C01}--\texttt{C10}): 60-digit $\pi$ and $\sqrt{2}$ enclosures (\texttt{C01}); the exact parabola bootstrap $\J(g_\cap)^2 = 6627/10240 > 16/25$ (\texttt{C02}); Regime~I--II and Regime~IV SOS identities (\texttt{C03}--\texttt{C04}); global strict monotonicity $G'(t) \ge 3.2288601665 > 3$ across 128 contiguous rational slices covering $[0, \frac{7072}{10000}] \supset [0, 1/\sqrt{2}]$ (\texttt{C05}); 50-digit rational root and extremizer enclosures (\texttt{C06}--\texttt{C07}); integral-equation boundary consistency at $x = 0$ (\texttt{C08}); discrete corollary checks (\texttt{C09}); and deterministic SHA-256 manifest digest (Appendix~\ref{app:certs}, \texttt{C10}).
+  \item \textbf{Layer 2 --- Constructive \texttt{Init}-Only Lean~4.36.0 Formalization:}
+  The standalone Lean module \texttt{BarnardSteinerbergerSharp.lean} and axiom checker \texttt{AuditAxioms.lean} (in \texttt{lean/}) compile cleanly under \texttt{lean -DwarningAsError=true} with zero Mathlib dependencies and zero forbidden axioms (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 Lean.ofReduceBool}). They mechanize 55 constructive theorems covering the algebraic, convexity-kernel, SOS, delay-ODE cancellation, triangle-inequality arithmetic, and certificate-comparison backbone (Sections~\ref{sec:localization}--\ref{sec:uniqueness}). Note explicitly what is \emph{not} formalized in Lean~4: the analytic functional-analysis steps (Helly selection, Riesz rearrangement, ODE uniqueness, and Burchard's theorem) are proved in full detail in Sections~\ref{sec:existence}--\ref{sec:uniqueness} and independently checked numerically in Layer~3.
+  \item \textbf{Layer 3 --- Adversarial Independent \texttt{pytest} Suite} (\texttt{tests/\allowbreak test\_adversarial.py}):
+  Eight independent tests verify AST purity, manifest SHA-256 integrity, 50-digit agreement against 65-digit \texttt{mpmath}, direct adaptive quadrature of $(\K f^*)(x) - \lambda^* f^*(x) - \mu^*$ to $< 10^{-12}$ across all knots and exterior points, direct quadrature of $I_1$ and $I_2$ to $< 10^{-13}$, zero violations across 24 smooth/asymmetric/oscillatory/random adversarial test functions, independent L-BFGS-B discretization convergence to $C_3^*$ within $10^{-4}$, discrete corollary convergence, and $[-L, L]$ scaling.
+\end{enumerate}
+
+\appendix
+\section{Worked 50-Digit Rational Certificates}
+\label{app:certs}
+
+Table~\ref{tab:certs} records the certified 50-decimal-digit enclosures produced by \texttt{verify\_zero\_float.py}, with deterministic manifest SHA-256
+\[
+  \texttt{ffd57926b509f3cd30cb563ab4368238baff387ce82c040db0ec841449e1a0e2}.
+\]
+For every constant $X$, the exact value satisfies $X_{\mathrm{lo}} \le X \le X_{\mathrm{hi}}$, where $X_{\mathrm{hi}}$ is obtained by incrementing the 50th decimal digit of $X_{\mathrm{lo}}$ by $1$.
+
+\begin{table}[ht]
+\centering
+\caption{Certified 50-digit rational lower bounds $X_{\mathrm{lo}}$ (with $X \in [X_{\mathrm{lo}}, X_{\mathrm{lo}} + 10^{-50}]$) for all extremizer constants.}
+\label{tab:certs}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Certified lower bound $X_{\mathrm{lo}}$ (exact width $\le 10^{-50}$) \\
+\midrule
+$C_3^*$ & \texttt{0.80558985192073900288930943332093377788851821226839} \\
+$t^* = \tan\phi^*$ & \texttt{0.17853938778467627772631542368435762629733343546455} \\
+$\phi^* = \sqrt{2}\,\omega^*\delta^*$ & \texttt{0.17667780524668591210543211249054569304833131537463} \\
+$\theta^* = \omega^*(\frac{1}{4}-\delta^*)$ & \texttt{0.53807469297034509741860310614528449923801482742410} \\
+$\omega^* = 1/\lambda^*$ & \texttt{2.65201906858173156332347163229458683965357443887221} \\
+$\lambda^*$ & \texttt{0.37707119524400259105016976873240436329675598703903} \\
+$\delta^* = a^* - \frac{1}{2}$ & \texttt{0.04710753239112225529068713869371746342877593705168} \\
+$a^*$ & \texttt{0.54710753239112225529068713869371746342877593705168} \\
+$A^*$ & \texttt{0.71794554201462857452328967740119070435275013191940} \\
+$c^* = f^*(\frac{1}{2})$ & \texttt{0.12428113814524455770016106651096452616354494351971} \\
+$I_1^* = \|f^*\|_1$ & \texttt{0.67209531749214332107828906011527428278075533402287} \\
+$I_2^* = \|f^*\|_2^2$ & \texttt{0.51544580129867737772534011062701461706754725808757} \\
+$\mu^*$ & \texttt{0.28918482143935926780541805343198826570631616919911} \\
+$R^* = \|f^*\|_2/\|f^*\|_1$ & \texttt{1.06821982437486689811924872365018873205212945700720} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Worked Root-Sign Verification.}
+At the 10-digit rational endpoints $t_{\mathrm{lo}} = \frac{1785393877}{10^{10}}$ and $t_{\mathrm{hi}} = \frac{1785393878}{10^{10}}$, exact zero-float rational evaluation in \texttt{C06} confirms
+\[
+  G(t_{\mathrm{lo}}) \;<\; -3.48 \times 10^{-10} \;<\; 0 \;<\; +6.31 \times 10^{-11} \;<\; G(t_{\mathrm{hi}}),
+\]
+consistent with $G'(t^*) \approx 4.12145$, $t^* - t_{\mathrm{lo}} \approx 8.4676 \times 10^{-11}$, and $t_{\mathrm{hi}} - t^* \approx 1.5324 \times 10^{-11}$. Likewise, at the 52-digit bisection bracket produced in \texttt{C06}, $G_{\mathrm{hi}}(t_{\mathrm{lo}}^{(52)}) < 0 < G_{\mathrm{lo}}(t_{\mathrm{hi}}^{(52)})$. Combined with Proposition~\ref{prop:monotone} and Remark~\ref{rem:c05}, this certifies both uniqueness of $t^*$ and all 50 decimal digits in Table~\ref{tab:certs}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BarnardSteinerberger2020}
+R.~C.~Barnard and S.~Steinerberger,
+\textit{Three convolution inequalities on the real line with connections to additive combinatorics},
+J.\ Number Theory \textbf{210} (2020), 217--236, arXiv:1903.08731.
+
+\bibitem{Burchard1996}
+A.~Burchard,
+\textit{Cases of equality in the Riesz rearrangement inequality},
+Ann.\ of Math.\ (2) \textbf{143} (1996), no.~3, 499--527.
+
+\bibitem{CloningerSteinerberger2017}
+A.~Cloninger and S.~Steinerberger,
+\textit{On suprema of autoconvolutions with an application to Sidon sets},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{145} (2017), no.~8, 3191--3200.
+
+\bibitem{deDiosPontMadrid2021}
+J.~de~Dios~Pont and J.~Madrid,
+\textit{On classical inequalities for autocorrelations and autoconvolutions},
+arXiv:2106.13873 (2021).
+
+\bibitem{Green2001}
+B.~Green,
+\textit{The number of squares and $B_h[g]$ sets},
+Acta Arith.\ \textbf{100} (2001), no.~4, 365--390.
+
+\bibitem{LiebLoss2001}
+E.~H.~Lieb and M.~Loss,
+\textit{Analysis}, 2nd ed., Graduate Studies in Mathematics \textbf{14},
+American Mathematical Society, Providence, RI, 2001.
+
+\bibitem{MadridRamos2021}
+J.~Madrid and J.~P.~G.~Ramos,
+\textit{On optimal autocorrelation inequalities on the real line},
+Comm.\ Pure Appl.\ Anal.\ \textbf{20} (2021), no.~1, 203--216, arXiv:2003.06962.
+
+\bibitem{MartinOBryant2007}
+G.~Martin and K.~O'Bryant,
+\textit{The supremum of autoconvolutions, with applications to additive number theory},
+Illinois J.\ Math.\ \textbf{53} (2009), no.~1, 219--235.
+
+\end{thebibliography}
+
+\end{document}

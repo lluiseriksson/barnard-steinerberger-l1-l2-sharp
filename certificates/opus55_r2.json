@@ -1,0 +1,57 @@
+{
+  "criteria": {
+    "correctness_confidence": {
+      "stars": 4,
+      "basis": "I re-derived the key steps and found no errors. These include Lemma 2.1 (6627/10240) and the Euler-Lagrange constants lambda=C/(2R), mu=CR/2. They also include the Regime I/II exclusions, the Choquet-Favard kernel inequality, the SOS identity 13/8(M2-M3)^2+9/4 M3^2, the three-region ODE solution, the I2=A^2 cancellation, the G(t) reduction, the J formula and the x=0 consistency. A spot check of G(t*) near 0 and C3 near 0.8056 also agrees."
+    },
+    "rigor": {
+      "stars": 4,
+      "basis": "The analysis is self-contained: Helly/Fatou existence, an unconstrained Euler-Lagrange derivation, explicit support localization, and a closed-form solution. The analytic proof of G'>2/5 uses explicit elementary bounds, which I spot-checked. The uniqueness argument via Burchard's equality theorem and the strict triangle condition 2a*>1 is carefully arranged. Minor issues: some numeric bounds are terse and tight, e.g. P(1/3)<0.636. The overview also states G'>3 analytically, whereas only G'>2/5 is proved by hand."
+    },
+    "novelty": {
+      "stars": 4,
+      "basis": "Previously only bounds were known: 0.91, then 0.87, plus a numerical value of about 0.8056. The paper gives the first exact closed-form constant and an explicit extremizer for this autocorrelation inequality. The key new ideas are reducing the problem to a coupled delay-ODE in three regions and the exact cancellation that collapses the stationarity condition to the scalar equation G(t)=0."
+    },
+    "significance": {
+      "stars": 4,
+      "basis": "The paper completely resolves a recognized, explicitly posed open question: the sharp constant in Barnard-Steinerberger's third inequality, together with classification of extremizers. It also gives a sharp discrete corollary. The problem is specialist and narrower than a major named conjecture, so this is a very strong but not landmark advance."
+    },
+    "reproducibility": {
+      "stars": 4,
+      "basis": "All formulas are explicit and the 50-digit constants are tabulated. The analytic monotonicity proof is checkable by hand. The exact-rational and Lean certificates live in a companion repository that I did not inspect. By the paper's own statement, Lean covers only the algebraic and arithmetic backbone, not the analytic steps."
+    }
+  },
+  "provider": "Anthropic",
+  "overall_stars": 7,
+  "version": "v1",
+  "paper_id": "ARR-2026-PREPUB0000000000",
+  "millennium_score": 7.2,
+  "prompt_version": "ARR-ASSESS-2.0",
+  "weaknesses": [
+    "The overview states that Section 5 proves G'(t)>3 analytically. The hand proof only gives G'>2/5; the bound of 3 comes from the computer certificate. This inconsistency should be corrected.",
+    "Several interval estimates in Proposition 5.1 are stated with little justification and have thin margins, e.g. P(1/3)<0.636 where P(1/3) is about 0.6359. Brief explicit justification of each numeric bound would help.",
+    "The problem, while explicitly posed, is a specialist inequality, so impact outside autocorrelation and additive-combinatorics extremal problems is limited.",
+    "The document title metadata is 'main', and there is promotional phrasing (e.g. 'eliminate any possibility'). The Lean and rational certificates are in an external repository not checkable from the manuscript."
+  ],
+  "model_id": "claude-opus-5-5",
+  "potential_errors": [
+    "This is a presentational inconsistency rather than a mathematical error: the abstract and Section 5 say G'>2/5 is proved analytically, while the introduction says G'>3. The proof as written does not depend on the stronger bound."
+  ],
+  "assessed_at": "2026-12-08T20:47:10Z",
+  "recommendation": "minor_revision",
+  "strengths": [
+    "The exact closed-form reduction is verified. The cancellation 1+2c^2=2A^2 makes all delta-dependence in I2 vanish, and stationarity collapses to the single explicit transcendental equation G(t)=0.",
+    "The support localization is elementary and checks out. Regime II reduces to pi<4 bounds. The Choquet-Favard kernel inequality u^2(3v-u)/6 >= u^2 v^2/(3 delta) is proved pointwise. The Regime IV contradiction is an explicit positive quadratic form.",
+    "The uniqueness proof via Burchard's theorem correctly exploits 2a*>1 to guarantee strict triangle inequalities for a positive-measure family of level-set pairs, and pins down a common center.",
+    "The discrete corollary is correct and asymptotically sharp, with the half-weight boundary term handled exactly."
+  ],
+  "strong_novelty_candidates": [
+    "Exact solution of the three-region coupled delay-differential Euler-Lagrange system, with the I2=A^2 cancellation reducing the variational problem to the scalar equation G(t)=0.",
+    "First exact value of the Barnard-Steinerberger third autocorrelation constant, with complete classification of extremizers via Burchard's equality theorem."
+  ],
+  "canonical_sha256": "b2fc1d5c824c1e9aaa50ef458051d3e190dc13df602e756b8063ebf9e066676d",
+  "independence": "not_involved_in_manuscript",
+  "unresolved_material_objections": [],
+  "summary": "The paper determines the sharp constant C3* of about 0.8055898519 in the Barnard-Steinerberger L1-L2 windowed autocorrelation inequality. It also classifies all extremizers as translates and scalings of an explicit piecewise-trigonometric function supported on [-a*,a*], with a* of about 0.5471. The proof reduces to symmetric decreasing maximizers and derives the Euler-Lagrange equation lambda f + mu = Kf on the support. The support radius is then confined to 1/2<a<3/4 by three elementary exclusion arguments: constant profiles, an explicit Regime II computation, and a convexity plus SOS argument. In the remaining regime the coupled delay-differential system is solved in closed form, and an exact cancellation gives I2=A^2. The balance condition lambda I2 = mu I1 then becomes a scalar equation G(t)=0, which is shown analytically to be strictly increasing on [0,1/sqrt2]. Uniqueness follows from Burchard's equality case. I verified the main computations and found them correct. Remaining issues are presentational.",
+  "version_id": "arr:version:00000000-0000-0000-0000-000000000000"
+}
