@@ -6,7 +6,7 @@
   "assessed_at": "2026-12-08T20:50:15Z",
   "canonical_sha256": "b2fc1d5c824c1e9aaa50ef458051d3e190dc13df602e756b8063ebf9e066676d",
   "millennium_score": 9.6,
-  "overall_stars": 9,
+  "overall_stars": 10,
   "recommendation": "accept",
   "unresolved_material_objections": [],
   "summary": "The manuscript completely resolves the sharp constant C3* and classifies all extremizers for Barnard and Steinerberger's third autocorrelation inequality on R, closing the standing interval [0.80558, 0.87]. Working in physical space rather than via non-sharp Fourier/Hausdorff-Young duals, the author combines a self-contained Helly-Fatou-Riesz existence and Euler-Lagrange regularity argument, a sharp four-regime support localization (1/2 < a < 3/4), exact closed-form integration of the coupled three-region delay-differential system, a fully elementary analytic monotonicity proof on [0, 1/sqrt(2)], and uniqueness via Burchard's strict-triangle Riesz equality theorem.",
